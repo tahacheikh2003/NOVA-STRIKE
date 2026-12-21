@@ -1,0 +1,331 @@
+#advanced-lab {
+  position:fixed;
+  inset:0;
+  z-index:9000;
+  background:#050e1b;
+  color:#ecf5ff;
+  font:16px/1.45 Arial,sans-serif;
+  overflow:auto;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-bottom:30px}
+#advanced-lab * {
+  box-sizing:border-box}
+#advanced-lab [hidden] {
+  display:none!important}
+#advanced-lab header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:18px 26px;
+  border-bottom:1px solid #203e59;
+  background:#09192c}
+#advanced-lab h1 {
+  font-size:25px;
+  margin:2px 0}
+#advanced-lab h2 {
+  font-size:22px}
+#advanced-lab h3 {
+  font-size:17px;
+  margin:0 0 10px}
+#advanced-lab small {
+  color:#8baac5;
+  letter-spacing:.06em}
+#advanced-lab .header-actions,#advanced-lab .toolbar {
+  display:flex;
+  gap:10px;
+  align-items:end;
+  flex-wrap:wrap}
+#advanced-lab button {
+  background:#123c57;
+  border:1px solid #28758b;
+  color:#ecfbff;
+  padding:9px 13px;
+  border-radius:5px;
+  cursor:pointer;
+  font:inherit;
+  font-size:14px}
+#advanced-lab button:hover,#advanced-lab button.selected {
+  background:#17617b;
+  border-color:#5feadd}
+#advanced-lab button:focus-visible,#advanced-lab input:focus-visible,#advanced-lab select:focus-visible,#advanced-lab canvas:focus-visible {
+  outline:2px solid #ffca70;
+  outline-offset:2px}
+#advanced-lab .method-label {
+  padding:10px 26px;
+  background:#241f16;
+  color:#ffd18d;
+  font-size:15px;
+  font-weight:bold}
+#advanced-lab .method-label span {
+  font-weight:normal;
+  margin-left:15px;
+  color:#c7bda9}
+#advanced-lab nav {
+  display:flex;
+  gap:10px;
+  padding:14px 26px;
+  border-bottom:1px solid #244058;
+  flex-wrap:wrap}
+#advanced-lab .demo-guide {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:10px 26px;
+  background:#0c1c30;
+  font-size:13px;
+  color:#bed4e7}
+#advanced-lab .status {
+  padding:9px 26px;
+  margin:0;
+  border-bottom:1px solid #20394e;
+  color:#8ff4e0;
+  min-height:39px}
+#advanced-lab .workspace {
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  align-items:start}
+#advanced-lab aside {
+  padding:20px;
+  border-right:1px solid #20394e;
+  background:#081525;
+  max-height:calc(100vh - 340px);
+  overflow-y:auto;
+  position:sticky;
+  top:0}
+#advanced-lab main {
+  padding:20px;
+  min-width:0}
+#advanced-lab label {
+  display:block;
+  color:#bad3e8;
+  font-size:14px;
+  margin:9px 0}
+#advanced-lab label output {
+  float:right;
+  color:#6eece0}
+#advanced-lab input,#advanced-lab select {
+  font:inherit;
+  background:#10253c;
+  border:1px solid #32526d;
+  border-radius:4px;
+  padding:7px;
+  color:#edf8ff;
+  max-width:100%}
+#advanced-lab select {
+  display:block;
+  width:100%;
+  margin-top:5px}
+#advanced-lab input[type=range] {
+  display:block;
+  width:100%;
+  padding:0;
+  accent-color:#50dece;
+  margin-top:6px}
+#advanced-lab input[type=number] {
+  width:110px;
+  display:block;
+  margin-top:4px}
+#advanced-lab input[type=checkbox] {
+  accent-color:#45e1d1;
+  margin-right:8px}
+#advanced-lab .check {
+  display:flex;
+  align-items:center}
+#advanced-lab fieldset {
+  border:1px solid #29435c;
+  border-radius:6px;
+  margin:16px 0;
+  padding:9px 12px}
+#advanced-lab legend {
+  font-size:13px;
+  color:#e9c285;
+  padding:0 5px}
+#advanced-lab .hint {
+  color:#90abc1;
+  font-size:13px;
+  line-height:1.5}
+#advanced-lab .comparisons {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  align-items:start}
+#advanced-lab .comparisons.six {
+  grid-template-columns:repeat(3,minmax(0,1fr))}
+#advanced-lab .preview-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+  flex-wrap:wrap}
+#advanced-lab .preview-heading h3 {margin:0}
+#advanced-lab .play-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  flex-shrink:0;
+  padding:12px 18px;
+  background:#09192c;
+  border-bottom:1px solid #28758b}
+#advanced-lab .play-toolbar small {display:block;font-size:12px;margin-top:4px}
+#advanced-lab.play-view {display:flex;flex-direction:column;overflow:hidden;padding:0}
+#advanced-lab.play-view>header,
+#advanced-lab.play-view>.method-label,
+#advanced-lab.play-view>nav,
+#advanced-lab.play-view>.demo-guide,
+#advanced-lab.play-view>.status,
+#advanced-lab.play-view aside,
+#advanced-lab.play-view .metrics,
+#advanced-lab.play-view main>.hint,
+#advanced-lab.play-view .preview-heading,
+#advanced-lab.play-view [data-preview]:not(.expanded-preview) {display:none}
+#advanced-lab.play-view .workspace {display:flex;flex:1;min-height:0;align-items:stretch}
+#advanced-lab.play-view main {display:flex;flex:1;min-height:0;padding:8px}
+#advanced-lab.play-view .comparisons {display:flex;flex:1;min-height:0;min-width:0;align-items:stretch}
+#advanced-lab.play-view .expanded-preview {display:flex;flex-direction:column;flex:1;min-height:0;padding:8px;border:0}
+#advanced-lab.play-view [data-output] {width:100%;height:100%;flex:1;min-height:0;max-height:none;object-fit:contain}
+#advanced-lab.play-view [data-stat] {min-height:0;flex-shrink:0;font-size:13px;margin:8px 0 0;text-align:center}
+#advanced-lab article {
+  background:#0b1c2f;
+  border:1px solid #24445e;
+  border-radius:7px;
+  padding:12px;
+  min-width:0}
+#advanced-lab canvas {
+  display:block;
+  width:100%;
+  height:auto;
+  border:1px solid #2c4d64;
+  background:#020814}
+#advanced-lab [data-output] {
+  cursor:crosshair;
+  max-height:45vh;
+  object-fit:contain}
+#advanced-lab [data-stat] {
+  font-size:12px;
+  color:#b7cede;
+  min-height:80px}
+#advanced-lab .metrics {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px}
+#advanced-lab .metrics>div {
+  background:#10253b;
+  border:1px solid #24445e;
+  padding:12px;
+  border-radius:6px}
+#advanced-lab .metrics small,#advanced-lab .metrics b {
+  display:block}
+#advanced-lab .metrics b {
+  font-size:18px;
+  margin-top:5px}
+#advanced-lab [data-panel]:not(.workspace) {
+  padding:20px 26px}
+#advanced-lab .toolbar {
+  background:#0b1d31;
+  padding:14px;
+  border:1px solid #2a445b;
+  border-radius:6px;
+  margin-bottom:12px}
+#advanced-lab .toolbar label {
+  margin:0}
+#advanced-lab .toolbar select {
+  width:auto;
+  max-width:250px}
+#advanced-lab .roi-views {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px}
+#advanced-lab .zoom-scroll {
+  max-height:450px;
+  overflow:auto}
+#advanced-lab .zoom-scroll canvas {
+  max-width:none;
+  cursor:crosshair}
+#advanced-lab .table-scroll {
+  overflow:auto;
+  margin:15px 0}
+#advanced-lab table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:13px}
+#advanced-lab th,#advanced-lab td {
+  padding:11px;
+  border:1px solid #29435c;
+  text-align:left;
+  white-space:nowrap}
+#advanced-lab th {
+  background:#15334c;
+  color:#a5f4e7}
+#advanced-lab tr:nth-child(even) {
+  background:#0d2034}
+#advanced-lab .charts,#advanced-lab .theory-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px}
+#advanced-lab .theory {
+  max-width:1400px;
+  margin:auto}
+#advanced-lab a {
+  color:#66e9dd}
+#advanced-lab p {
+  line-height:1.55}
+#advanced-lab .theory p {
+  color:#b9d0e3}
+#advanced-lab-launch {
+  position:fixed;
+  right:14px;
+  top:14px;
+  z-index:5000;
+  background:#0c2b43e8;
+  border:1px solid #53cdbf;
+  color:#effaff;
+  font:14px Arial;
+  padding:11px 16px;
+  border-radius:5px;
+  cursor:pointer}
+@media(min-width:1700px) {
+  #advanced-lab .workspace {
+  grid-template-columns:340px minmax(0,1fr)}
+#advanced-lab {
+  font-size:18px}
+}
+@media(max-width:950px) {
+  #advanced-lab .workspace {
+  grid-template-columns:245px minmax(0,1fr)}
+#advanced-lab .metrics {
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+#advanced-lab .comparisons.six {
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+#advanced-lab .roi-views {
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px) {
+  #advanced-lab header {
+  display:block;
+  padding:12px}
+#advanced-lab .header-actions {
+  margin-top:10px}
+#advanced-lab .workspace {
+  display:block}
+#advanced-lab aside {
+  max-height:350px;
+  overflow:auto;
+  position:static;
+  border-bottom:1px solid #29435c}
+#advanced-lab .comparisons,#advanced-lab .comparisons.six,#advanced-lab .roi-views,#advanced-lab .theory-grid,#advanced-lab .charts {
+  grid-template-columns:1fr}
+#advanced-lab .method-label span {
+  display:block;
+  margin-left:0}
+#advanced-lab-launch {
+  right:5px;
+  top:5px;
+  font-size:11px}
+}
+

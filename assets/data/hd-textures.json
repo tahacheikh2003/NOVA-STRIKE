@@ -1,0 +1,52 @@
+{
+  "ship": {
+    "resolution": 4,
+    "width": 48,
+    "height": 48
+  },
+  "ship_engine": {
+    "resolution": 4,
+    "width": 48,
+    "height": 48
+  },
+  "ship_engine_thruster": {
+    "resolution": 4,
+    "width": 48,
+    "height": 48
+  },
+  "scout": {
+    "resolution": 4,
+    "width": 64,
+    "height": 64
+  },
+  "fighter": {
+    "resolution": 4,
+    "width": 64,
+    "height": 64
+  },
+  "scout_engine": {
+    "resolution": 4,
+    "width": 64,
+    "height": 64
+  },
+  "fighter_engine": {
+    "resolution": 4,
+    "width": 64,
+    "height": 64
+  },
+  "bullet": {
+    "resolution": 4,
+    "width": 32,
+    "height": 32
+  },
+  "scout_destroy": {
+    "resolution": 4,
+    "width": 64,
+    "height": 64
+  },
+  "fighter_destroy": {
+    "resolution": 4,
+    "width": 64,
+    "height": 64
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "capturedAt": "2026-12-20T13:05:06.949Z",
+  "source": "Current repository, not historical workspace copies",
+  "assets": [
+    {
+      "path": "assets/audio/ansimuz/explosion.wav",
+      "bytes": 614546,
+      "sha256": "54c4150ef1eb4fbff053f814cda4982bc56c03c469c7a1d400e0707253c48d56"
+    },
+    {
+      "path": "assets/audio/ansimuz/hit.wav",
+      "bytes": 307346,
+      "sha256": "6bc660e1349ce0470d116f35444fe08d4108d5fcf9cf2196bd25bc94f1f7a7fc"
+    },
+    {
+      "path": "assets/audio/ansimuz/public-license.txt",
+      "bytes": 433,
+      "sha256": "4cc5fa8b0b8ff30987983db8c18dfbc16ef1aabf8f221c3cab6e3d323199f29b"
+    },
+    {
+      "path": "assets/audio/ansimuz/shot_1.wav",
+      "bytes": 74098,
+      "sha256": "114cbe040e7ec1370bbdc1eebe951db5bbff1a69da0be5ad1945331628072d66"
+    },
+    {
+      "path": "assets/audio/ansimuz/shot_2.wav",
+      "bytes": 74098,
+      "sha256": "efd18ffdb7ca570ca4e422452d3d6a4628fa22c402e120091dbee4ca41c32b6e"
+    },
+    {
+      "path": "assets/audio/ansimuz/space_asteroids.wav",
+      "bytes": 6912146,
+      "sha256": "7ecb774e33a6408441b5f95bcd9c27f1e1733649117bea40f77069cd3a08233b"
+    },
+    {
+      "path": "assets/data/animations.json",
+      "bytes": 1051,
+      "sha256": "3bc77955a7f7d9ee8cd2d1169c4fac37a6f31fd090610d479e41dcce2c906583"
+    },
+    {
+      "path": "assets/data/assets.json",
+      "bytes": 2644,
+      "sha256": "4a7b9f76bb0a1e3f02add29ec9a195a357d263c47b2b49fe365d9ccbb2ec6b79"
+    },
+    {
+      "path": "assets/data/hd-textures.json",
+      "bytes": 790,
+      "sha256": "8da6b209a8535a56b1a7d6e88edc2a32659d641e27298d2006f0fe13f50dd6d7"
+    },
+    {
+      "path": "assets/images/foozle/bg1.png",
+      "bytes": 198335,
+      "sha256": "12afa2674e58f2b998c38540bf0099d7efbd450647f6f42a209bf06078674f73"
+    },
+    {
+      "path": "assets/images/foozle/bg2.png",
+      "bytes": 408430,
+      "sha256": "b051359c765b7de5446b8032af4a0e9696ea3ff732341e9da6d671d6935f107e"
+    },
+    {
+      "path": "assets/images/foozle/bg3.png",
+      "bytes": 2312959,
+      "sha256": "ed50c2e2fa783b3db11d6edc51c5f5a205f752469b609c3524ce2c2a59c9b28d"
+    },
+    {
+      "path": "assets/images/foozle/bullet.png",
+      "bytes": 627,
+      "sha256": "53bc193b84529be5b3b8eb0203d4240aab97fdcc579e1bb159626a5bc71242c7"
+    },
+    {
+      "path": "assets/images/foozle/fighter.png",
+      "bytes": 590,
+      "sha256": "5471493f0810039def98930c0d404cb92aa7e7c87f314c011c77142d50a8b9d7"
+    },
+    {
+      "path": "assets/images/foozle/fighter_destroy.png",
+      "bytes": 3234,
+      "sha256": "74ba91259c12038497e18d70676c7762136c9e68b83ef0123caa027af905aa34"
+    },
+    {
+      "path": "assets/images/foozle/fighter_engine.png",
+      "bytes": 655,
+      "sha256": "a2605a73bbc1f13f57928129eb9cb6140a8d19afcea97e2510d98703e639c8b2"
+    },
+    {
+      "path": "assets/images/foozle/Readme.txt",
+      "bytes": 728,
+      "sha256": "9b8bd09670adb6e4d23e823138b60f1a1afea79a09fd86d634c55981a1a5c004"
+    },
+    {
+      "path": "assets/images/foozle/scout.png",
+      "bytes": 674,
+      "sha256": "48efffeeece3ae4f727404480addd346c87804813a4523364188c607f9b45168"
+    },
+    {
+      "path": "assets/images/foozle/scout_destroy.png",
+      "bytes": 3408,
+      "sha256": "904bc3b1af660b35ca977a4dd59b534c4d9678434e784285a5c4cb3d53bfbacd"
+    },
+    {
+      "path": "assets/images/foozle/scout_engine.png",
+      "bytes": 655,
+      "sha256": "a2605a73bbc1f13f57928129eb9cb6140a8d19afcea97e2510d98703e639c8b2"
+    },
+    {
+      "path": "assets/images/foozle/ship.png",
+      "bytes": 1271,
+      "sha256": "9d49be41832a5b4de6cb5d73aa194cfb084eaee9699f7b6d1f8980cdc290091f"
+    },
+    {
+      "path": "assets/images/foozle/ship_engine.png",
+      "bytes": 336,
+      "sha256": "8a7c214047c980c13255830278d2bee9e70c69b097ff5bea57fb20cfb74694f7"
+    },
+    {
+      "path": "assets/images/foozle/ship_engine_thruster.png",
+      "bytes": 292,
+      "sha256": "582c5ec41e274e552dd65eee4e34228cb2bf5ac66194ab0e2ea7107b7694d27b"
+    },
+    {
+      "path": "assets/images/hd/bg1.png",
+      "bytes": 11675247,
+      "sha256": "a909a394ba872023720c7fd32d2af665fd8057e851673e2a0a057de7ab897c42"
+    },
+    {
+      "path": "assets/images/hd/bg2.png",
+      "bytes": 110306,
+      "sha256": "3a76d4c121652c3aee5b870ec5f05b79ba6011c80d41c46c745612b8e2f8844d"
+    },
+    {
+      "path": "assets/images/hd/bg3.png",
+      "bytes": 103533,
+      "sha256": "0911ae5bc4a696937d01c5624674cf37d1bd99d4477f0152c9e64cb9b68e7c75"
+    },
+    {
+      "path": "assets/images/hd/bullet.png",
+      "bytes": 6052,
+      "sha256": "a9ae3712fafa9b9712b350cc7da513db0e73f8aaa9ce8176167bbad3b0cf98a9"
+    },
+    {
+      "path": "assets/images/hd/fighter.png",
+      "bytes": 15615,
+      "sha256": "9e34f01275539b8b3dd6efa221d27a864089e8d4b52b0b30a8245a39a57d5410"
+    },
+    {
+      "path": "assets/images/hd/fighter_destroy.png",
+      "bytes": 402451,
+      "sha256": "1e1add555ed8b17021e4f38d7684889e5f92a50f8e2b6ecfde40bfeeb315c3f3"
+    },
+    {
+      "path": "assets/images/hd/fighter_engine.png",
+      "bytes": 10823,
+      "sha256": "920004c85dda40ca8a5b20d246f2c0185301c365558c2bcf81604a93d9208d9b"
+    },
+    {
+      "path": "assets/images/hd/scout.png",
+      "bytes": 16585,
+      "sha256": "b82ddaa4e1bf1df923058b2c163aba311ce98457553fb9faa4a9d05a99995ba0"
+    },
+    {
+      "path": "assets/images/hd/scout_destroy.png",
+      "bytes": 350214,
+      "sha256": "cb90aa218c9e1bfc931422cda18761ed86841f4137ab6749c5f7019412e326b7"
+    },
+    {
+      "path": "assets/images/hd/scout_engine.png",
+      "bytes": 10823,
+      "sha256": "920004c85dda40ca8a5b20d246f2c0185301c365558c2bcf81604a93d9208d9b"
+    },
+    {
+      "path": "assets/images/hd/ship.png",
+      "bytes": 81741,
+      "sha256": "e7af2eadf1efabe017f4438e4da33a15fb30393a8e8a4e38a2b5fcd7dcb5a920"
+    },
+    {
+      "path": "assets/images/hd/ship_engine.png",
+      "bytes": 13260,
+      "sha256": "cef0c6096a240aa9831925a000aae8d0cbbf9acfd3962aec72178fe2b1a7d221"
+    },
+    {
+      "path": "assets/images/hd/ship_engine_thruster.png",
+      "bytes": 2390,
+      "sha256": "1a2dcdc4c57b855b59fdf3a565ae2f8b157e0cb3da40090d3612370ea4181992"
+    },
+    {
+      "path": "assets/images/hd/space.png",
+      "bytes": 9251615,
+      "sha256": "0e9da112bad6b00ee583047a6c8d50b4ee4af01fc9c61e4c85153a5f4fe66ba2"
+    },
+    {
+      "path": "assets/images/piiixl/bg.gif",
+      "bytes": 14557,
+      "sha256": "107a8a816828936b2cd66475c15dd13581eacfe441168102369c8943ca02e0f1"
+    },
+    {
+      "path": "assets/js/phaser.min.js",
+      "bytes": 1181917,
+      "sha256": "62081f6a1b51d040473f919ffedef9009953c20833518e146da5a8d1c9405ea8"
+    }
+  ]
+}
