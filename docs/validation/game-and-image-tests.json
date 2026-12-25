@@ -1,0 +1,140 @@
+{
+  "checks": [
+    "HD canvas 1350x1920; Full HD backgrounds; unchanged 450x640 logical world, camera, player size and collision box",
+    "All four arrows and diagonals; equal straight/diagonal acceleration, combined speed <=200; release settles to zero",
+    "All four physics world boundaries",
+    "Space shooting while moving vertically",
+    "P pause/resume",
+    "X/R full mode cycles, C filters, Q analysis table, J four image exports",
+    "Death/input locking freezes both axes; timed respawn resets position and velocity",
+    "Window resize retains HD backing pixels and logical world; camera matrix restored; all four J exports are 1350x1920; RGB processing verified across every pixel"
+  ],
+  "backgrounds": [
+    {
+      "key": "bg1",
+      "source": [
+        5760,
+        4050
+      ],
+      "frame": [
+        1920,
+        1350
+      ],
+      "display": [
+        640,
+        450
+      ],
+      "angle": 90,
+      "alpha": 0.7,
+      "depth": 0,
+      "frames": 9,
+      "fps": 8,
+      "repeat": -1
+    },
+    {
+      "key": "bg2",
+      "source": [
+        5760,
+        4050
+      ],
+      "frame": [
+        1920,
+        1350
+      ],
+      "display": [
+        640,
+        450
+      ],
+      "angle": 90,
+      "alpha": 0.7,
+      "depth": 0,
+      "frames": 9,
+      "fps": 8,
+      "repeat": -1
+    },
+    {
+      "key": "bg3",
+      "source": [
+        5760,
+        4050
+      ],
+      "frame": [
+        1920,
+        1350
+      ],
+      "display": [
+        640,
+        450
+      ],
+      "angle": 90,
+      "alpha": 0.7,
+      "depth": 0,
+      "frames": 9,
+      "fps": 8,
+      "repeat": -1
+    }
+  ],
+  "errors": [],
+  "logs": [
+    {
+      "type": "log",
+      "text": "%c %c %c %c %c Phaser v3.80.1 (Canvas | Web Audio) %c https://phaser.io background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+    },
+    {
+      "type": "log",
+      "text": "Resolution Factor: 2"
+    },
+    {
+      "type": "log",
+      "text": "Resolution Factor: 4"
+    },
+    {
+      "type": "log",
+      "text": "Resolution Factor: 8"
+    },
+    {
+      "type": "log",
+      "text": "Resolution Factor: 1"
+    },
+    {
+      "type": "log",
+      "text": "RGB Mode: Red"
+    },
+    {
+      "type": "log",
+      "text": "RGB Mode: Green"
+    },
+    {
+      "type": "log",
+      "text": "RGB Mode: Blue"
+    },
+    {
+      "type": "log",
+      "text": "RGB Mode: Original"
+    },
+    {
+      "type": "log",
+      "text": "Image Mode: Grayscale"
+    },
+    {
+      "type": "log",
+      "text": "Image Mode: Negative"
+    },
+    {
+      "type": "log",
+      "text": "Image Mode: Original RGB"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "table",
+      "text": "[Object, Object, Object]"
+    },
+    {
+      "type": "table",
+      "text": "[Object, Object, Object, Object]"
+    }
+  ]
+}

@@ -79,3 +79,6 @@ test('bounded byte-budget search reports infeasible targets, statistics are corr
   assert.equal(result.matched,false);assert(result.deviation>90);
   assert.equal(statistics([1,2,3,4]).median,2.5);assert.equal(statistics([]).mean,null);
 });
+
+import { frameMetrics, improvement, seededRandom } from '../src/performance/metrics.js';
+test('frame benchmark definitions, empty samples and unbiased negative improvements',()=>{const m=frameMetrics([10,20,30,40]);assert.equal(m.fps,40);assert.equal(m.currentFps,25);assert.equal(m.low1Fps,25);assert.equal(m.drops,2);assert.equal(m.p95,40);assert.equal(frameMetrics([]).low1Fps,null);const base={cpu:{mean:10},frame:{mean:20,fps:50,stabilityCv:10}},value={cpu:{mean:12},frame:{mean:25,fps:40,stabilityCv:20}};const delta=improvement(base,value);assert.equal(delta.cpuPercent,-20);assert.equal(delta.frameTimePercent,-25);assert(Math.abs(delta.fpsPercent+20)<1e-10);assert.equal(delta.stabilityPercent,-100);const a=seededRandom(123),b=seededRandom(123),c=seededRandom(124);assert.deepEqual(Array.from({length:50},()=>a()),Array.from({length:50},()=>b()));assert.notEqual(seededRandom(123)(),c());});

@@ -1,0 +1,54 @@
+{
+  "pauseAudioState": true,
+  "gameOver": true,
+  "results": {
+    "enemyShots": 3,
+    "score": "1100",
+    "level": 2,
+    "bossActive": true,
+    "audio": [
+      {
+        "key": "bg",
+        "playing": true
+      },
+      {
+        "key": "hit",
+        "playing": true
+      },
+      {
+        "key": "hit",
+        "playing": true
+      },
+      {
+        "key": "explosion",
+        "playing": true
+      },
+      {
+        "key": "explosion",
+        "playing": true
+      },
+      {
+        "key": "explosion",
+        "playing": true
+      },
+      {
+        "key": "explosion",
+        "playing": true
+      },
+      {
+        "key": "explosion",
+        "playing": true
+      },
+      {
+        "key": "explosion",
+        "playing": true
+      },
+      {
+        "key": "hit",
+        "playing": true
+      }
+    ],
+    "health": 3
+  },
+  "errors": []
+}

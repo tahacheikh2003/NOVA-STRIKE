@@ -1,0 +1,1295 @@
+{
+  "version": 1,
+  "timestamp": "2026-12-25T00:11:36.383Z",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+  "renderer": "Phaser.CANVAS",
+  "pipeline": "Full-HD source + post-processing visual simulation; CPU wall time, no GPU measurements",
+  "processingPath": "Optimized bounded Canvas passes",
+  "settings": {
+    "geometry": "gameplay-aware",
+    "tracking": "player",
+    "inner": 0.16,
+    "outer": 0.38,
+    "high": 1,
+    "middle": 0.5,
+    "peripheral": 0.25,
+    "bottom": 0.35,
+    "middleCoverage": 0.35,
+    "top": 0.3,
+    "smooth": true,
+    "transition": 0.07,
+    "corridorWidth": 0.24,
+    "corridorLength": 0.55,
+    "forwardOffset": 0.04,
+    "prediction": 0.15,
+    "temporalMs": 220,
+    "heatmap": true,
+    "boundaries": true,
+    "marker": true,
+    "protectHud": true,
+    "targetMs": 16.666666666666668,
+    "minInner": 0.07,
+    "maxInner": 0.25,
+    "minPeripheral": 0.125,
+    "maxPeripheral": 0.5
+  },
+  "sourceFrameId": 701,
+  "logical": [
+    450,
+    640
+  ],
+  "physical": [
+    1350,
+    1920
+  ],
+  "assets": [
+    {
+      "key": "scout",
+      "frames": 0,
+      "sources": [
+        {
+          "width": 256,
+          "height": 256,
+          "resolution": 4,
+          "url": "blob:http://nova.test/dc3ba4a9-fd57-471e-85a3-4a8ea0bc7ff5"
+        }
+      ]
+    },
+    {
+      "key": "fighter",
+      "frames": 0,
+      "sources": [
+        {
+          "width": 256,
+          "height": 256,
+          "resolution": 4,
+          "url": "blob:http://nova.test/30dc6522-d342-4039-9c76-3ae71b1c3aac"
+        }
+      ]
+    },
+    {
+      "key": "ship_engine",
+      "frames": 0,
+      "sources": [
+        {
+          "width": 192,
+          "height": 192,
+          "resolution": 4,
+          "url": "blob:http://nova.test/7e62c716-8c44-4813-bf62-32a6368ecd79"
+        }
+      ]
+    },
+    {
+      "key": "bullet",
+      "frames": 4,
+      "sources": [
+        {
+          "width": 512,
+          "height": 128,
+          "resolution": 4,
+          "url": "blob:http://nova.test/8413caf1-cfae-4fba-bc26-1585ca2c4f3d"
+        }
+      ]
+    },
+    {
+      "key": "fighter_engine",
+      "frames": 10,
+      "sources": [
+        {
+          "width": 2560,
+          "height": 256,
+          "resolution": 4,
+          "url": "blob:http://nova.test/b75d8b60-e064-4858-9b50-0c9fce54863b"
+        }
+      ]
+    },
+    {
+      "key": "scout_engine",
+      "frames": 10,
+      "sources": [
+        {
+          "width": 2560,
+          "height": 256,
+          "resolution": 4,
+          "url": "blob:http://nova.test/2f9dd50d-bc3f-4756-a9f3-a3697f98509d"
+        }
+      ]
+    },
+    {
+      "key": "scout_destroy",
+      "frames": 10,
+      "sources": [
+        {
+          "width": 2560,
+          "height": 256,
+          "resolution": 4,
+          "url": "blob:http://nova.test/519f46ed-8da8-462b-9e83-49b37ee5c582"
+        }
+      ]
+    },
+    {
+      "key": "ship_engine_thruster",
+      "frames": 3,
+      "sources": [
+        {
+          "width": 576,
+          "height": 192,
+          "resolution": 4,
+          "url": "blob:http://nova.test/6e449c69-f999-42ac-8e6a-ced6eef33ae1"
+        }
+      ]
+    },
+    {
+      "key": "fighter_destroy",
+      "frames": 9,
+      "sources": [
+        {
+          "width": 2304,
+          "height": 256,
+          "resolution": 4,
+          "url": "blob:http://nova.test/ae39e8bf-1886-4b65-bbcc-9bde5580048c"
+        }
+      ]
+    },
+    {
+      "key": "bg2",
+      "frames": 9,
+      "sources": [
+        {
+          "width": 5760,
+          "height": 4050,
+          "resolution": 1,
+          "url": "blob:http://nova.test/1395d867-e23d-4bfc-bd6d-70c3cd43934a"
+        }
+      ]
+    },
+    {
+      "key": "bg3",
+      "frames": 9,
+      "sources": [
+        {
+          "width": 5760,
+          "height": 4050,
+          "resolution": 1,
+          "url": "blob:http://nova.test/ea948860-7dc9-49c8-a017-b87cb0e4e27d"
+        }
+      ]
+    },
+    {
+      "key": "bg1",
+      "frames": 9,
+      "sources": [
+        {
+          "width": 5760,
+          "height": 4050,
+          "resolution": 1,
+          "url": "blob:http://nova.test/bbd4bab6-2d7a-4567-972a-9c056156d5cb"
+        }
+      ]
+    },
+    {
+      "key": "ship",
+      "frames": 4,
+      "sources": [
+        {
+          "width": 768,
+          "height": 192,
+          "resolution": 4,
+          "url": "blob:http://nova.test/a9c3a006-f4ea-4c6e-83d4-1580f74f6602"
+        }
+      ]
+    }
+  ],
+  "performance": {
+    "frame": {
+      "count": 262,
+      "mean": 92.67442748064303,
+      "median": 69.40000003576279,
+      "p95": 490.5,
+      "min": 11.399999976158142,
+      "max": 649.5,
+      "fps": 10.790463207435197,
+      "currentFps": 7.6511094150516445,
+      "low1Fps": 1.5995734469791074,
+      "drops": 166,
+      "stabilityCv": 139.1510733588727
+    },
+    "sceneCpu": {
+      "count": 263,
+      "mean": 56.803802281278166,
+      "median": 0,
+      "p95": 474.1999999284744,
+      "min": 0,
+      "max": 630.6999999284744,
+      "fps": 17.604455332906255
+    },
+    "processingCpu": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null,
+      "fps": null
+    }
+  },
+  "theoretical": {
+    "samples": 1350408.2750243004,
+    "reduction": 47.90091531542051,
+    "fractions": [
+      0.4657777777777778,
+      0.18344444444444444,
+      0.3507777777777778
+    ],
+    "method": "Visible-frame 24px midpoint quadrature; max-priority union; clipped edge cells"
+  },
+  "roi": {
+    "frameId": 112,
+    "width": 1350,
+    "height": 1920,
+    "mode": "settings",
+    "target": 102400,
+    "tolerance": 0.05,
+    "pngBytes": 3445058,
+    "rawRgbBytes": 7776000,
+    "semanticFractions": [
+      0.7763406635802469,
+      0.0045,
+      0.21915933641975308
+    ],
+    "rows": [
+      {
+        "kind": "uniform",
+        "bytes": 60521,
+        "metadataBytes": 0,
+        "payloadBytes": 60521,
+        "encodeMs": 77.5,
+        "decodeMs": 43.800000071525574,
+        "metrics": {
+          "global": {
+            "components": 7776000,
+            "mse": 6.860021090534979,
+            "psnr": 39.76754909958698
+          },
+          "high": {
+            "components": 1704183,
+            "mse": 18.851630957473464,
+            "psnr": 35.37731431514962
+          },
+          "medium": {
+            "components": 34992,
+            "mse": 18.009830818472793,
+            "psnr": 35.57570727723491
+          },
+          "background": {
+            "components": 6036825,
+            "mse": 3.4101858178761186,
+            "psnr": 42.80302316925392
+          }
+        },
+        "quality": 0.5,
+        "qualities": null,
+        "matched": null,
+        "deviation": null,
+        "psnrDeviation": null,
+        "pngRatio": 56.92334892020951,
+        "rawRgbRatio": 128.48432775400275
+      },
+      {
+        "kind": "tiled",
+        "bytes": 198169,
+        "metadataBytes": 12265,
+        "payloadBytes": 185904,
+        "encodeMs": 717.8999999761581,
+        "decodeMs": 261.39999997615814,
+        "metrics": {
+          "global": {
+            "components": 7776000,
+            "mse": 6.878717206790124,
+            "psnr": 39.75572905474871
+          },
+          "high": {
+            "components": 1704183,
+            "mse": 18.915580662405386,
+            "psnr": 35.3626068324825
+          },
+          "medium": {
+            "components": 34992,
+            "mse": 18.08319044352995,
+            "psnr": 35.558053047627645
+          },
+          "background": {
+            "components": 6036825,
+            "mse": 3.415790088332857,
+            "psnr": 42.79589186871967
+          }
+        },
+        "quality": 0.5,
+        "qualities": null,
+        "matched": null,
+        "deviation": null,
+        "psnrDeviation": null,
+        "pngRatio": 17.384444590223495,
+        "rawRgbRatio": 39.23923519823989
+      },
+      {
+        "kind": "roi",
+        "bytes": 347402,
+        "metadataBytes": 12416,
+        "payloadBytes": 334986,
+        "encodeMs": 721,
+        "decodeMs": 231.10000002384186,
+        "metrics": {
+          "global": {
+            "components": 7776000,
+            "mse": 12.89041975308642,
+            "psnr": 37.02813301273927
+          },
+          "high": {
+            "components": 1704183,
+            "mse": 5.403103422578444,
+            "psnr": 40.804370802757354
+          },
+          "medium": {
+            "components": 34992,
+            "mse": 16.447845221764975,
+            "psnr": 35.96971350350495
+          },
+          "background": {
+            "components": 6036825,
+            "mse": 14.9834530568635,
+            "psnr": 36.3746844932517
+          }
+        },
+        "quality": null,
+        "qualities": [
+          0.15,
+          0.6,
+          0.95
+        ],
+        "matched": null,
+        "deviation": null,
+        "psnrDeviation": null,
+        "pngRatio": 9.916632604302796,
+        "rawRgbRatio": 22.383290827341234
+      }
+    ],
+    "elapsedMs": 2514.100000023842
+  },
+  "benchmark": {
+    "conditions": {
+      "frameId": 678,
+      "state": {
+        "width": 1350,
+        "height": 1920,
+        "logicalWidth": 450,
+        "logicalHeight": 640,
+        "player": {
+          "id": 17,
+          "type": "player",
+          "bounds": {
+            "x": 591,
+            "y": 1363.459716796875,
+            "w": 168,
+            "h": 168
+          },
+          "x": 675,
+          "y": 1447.459716796875,
+          "vx": 0,
+          "vy": 0,
+          "health": 4
+        },
+        "objects": [
+          {
+            "id": 1,
+            "type": "enemy",
+            "bounds": {
+              "x": 118.33567061982325,
+              "y": 292.2798407398599,
+              "w": 216,
+              "h": 216
+            },
+            "x": 226.33567061982325,
+            "y": 400.2798407398599,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 2,
+            "type": "enemy",
+            "bounds": {
+              "x": 249.39041368644382,
+              "y": 526.9141346690762,
+              "w": 215.99999999999994,
+              "h": 216
+            },
+            "x": 357.3904136864438,
+            "y": 634.9141346690762,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 3,
+            "type": "enemy",
+            "bounds": {
+              "x": 542.1173312507409,
+              "y": 218.18451052519708,
+              "w": 216,
+              "h": 216.00000000000006
+            },
+            "x": 650.1173312507409,
+            "y": 326.1845105251971,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 4,
+            "type": "enemy",
+            "bounds": {
+              "x": 863.9293081939063,
+              "y": 585.7997446123969,
+              "w": 216,
+              "h": 216
+            },
+            "x": 971.9293081939063,
+            "y": 693.7997446123969,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 5,
+            "type": "enemy",
+            "bounds": {
+              "x": 1016.5742111049449,
+              "y": 277.10566747099836,
+              "w": 216,
+              "h": 216
+            },
+            "x": 1124.5742111049449,
+            "y": 385.10566747099836,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 6,
+            "type": "projectile",
+            "bounds": {
+              "x": 129.60000000000002,
+              "y": 1449.473400000044,
+              "w": 100.80000000000001,
+              "h": 100.79999999999995
+            },
+            "x": 180.00000000000003,
+            "y": 1499.873400000044,
+            "vx": 0,
+            "vy": 330,
+            "health": null
+          },
+          {
+            "id": 7,
+            "type": "projectile",
+            "bounds": {
+              "x": 444.59999999999997,
+              "y": 1692.4734000000442,
+              "w": 100.80000000000001,
+              "h": 100.79999999999995
+            },
+            "x": 495,
+            "y": 1742.873400000044,
+            "vx": 0,
+            "vy": 330,
+            "health": null
+          },
+          {
+            "id": 8,
+            "type": "projectile",
+            "bounds": {
+              "x": 759.5999999999999,
+              "y": 15.473400000044055,
+              "w": 100.80000000000018,
+              "h": 100.8
+            },
+            "x": 810,
+            "y": 65.87340000004406,
+            "vx": 0,
+            "vy": 330,
+            "health": null
+          },
+          {
+            "id": 9,
+            "type": "projectile",
+            "bounds": {
+              "x": 1074.6,
+              "y": 258.4734000000441,
+              "w": 100.80000000000018,
+              "h": 100.80000000000001
+            },
+            "x": 1125,
+            "y": 308.87340000004406,
+            "vx": 0,
+            "vy": 330,
+            "health": null
+          },
+          {
+            "id": 10,
+            "type": "projectile",
+            "bounds": {
+              "x": 129.60000000000002,
+              "y": 501.47340000004397,
+              "w": 100.80000000000001,
+              "h": 100.80000000000007
+            },
+            "x": 180.00000000000003,
+            "y": 551.8734000000441,
+            "vx": 0,
+            "vy": 330,
+            "health": null
+          },
+          {
+            "id": 11,
+            "type": "projectile",
+            "bounds": {
+              "x": 444.59999999999997,
+              "y": 744.473400000044,
+              "w": 100.80000000000001,
+              "h": 100.80000000000018
+            },
+            "x": 495,
+            "y": 794.8734000000441,
+            "vx": 0,
+            "vy": 330,
+            "health": null
+          },
+          {
+            "id": 12,
+            "type": "projectile",
+            "bounds": {
+              "x": 759.5999999999999,
+              "y": 987.473400000044,
+              "w": 100.80000000000018,
+              "h": 100.80000000000018
+            },
+            "x": 810,
+            "y": 1037.873400000044,
+            "vx": 0,
+            "vy": 330,
+            "health": null
+          },
+          {
+            "id": 13,
+            "type": "projectile",
+            "bounds": {
+              "x": 1074.6,
+              "y": 1230.473400000044,
+              "w": 100.80000000000018,
+              "h": 100.80000000000018
+            },
+            "x": 1125,
+            "y": 1280.873400000044,
+            "vx": 0,
+            "vy": 330,
+            "health": null
+          },
+          {
+            "id": 14,
+            "type": "hud",
+            "bounds": {
+              "x": 4.800000000000004,
+              "y": 1810.8000000000002,
+              "w": 98.39999999999998,
+              "h": 98.39999999999964
+            },
+            "x": 53.99999999999999,
+            "y": 1860,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 15,
+            "type": "hud",
+            "bounds": {
+              "x": 70.80000000000001,
+              "y": 1810.8000000000002,
+              "w": 98.39999999999998,
+              "h": 98.39999999999964
+            },
+            "x": 120,
+            "y": 1860,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 16,
+            "type": "hud",
+            "bounds": {
+              "x": 136.8,
+              "y": 1810.8000000000002,
+              "w": 98.4,
+              "h": 98.39999999999964
+            },
+            "x": 186,
+            "y": 1860,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 17,
+            "type": "player",
+            "bounds": {
+              "x": 591,
+              "y": 1363.459716796875,
+              "w": 168,
+              "h": 168
+            },
+            "x": 675,
+            "y": 1447.459716796875,
+            "vx": 0,
+            "vy": 0,
+            "health": 4
+          },
+          {
+            "id": 18,
+            "type": "effect",
+            "bounds": {
+              "x": 974.4890646119618,
+              "y": 944.4890646119618,
+              "w": 91.02187077607641,
+              "h": 91.02187077607641
+            },
+            "x": 1020,
+            "y": 990,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 19,
+            "type": "hud",
+            "bounds": {
+              "x": 30,
+              "y": 30,
+              "w": 468,
+              "h": 60
+            },
+            "x": 264,
+            "y": 60,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 20,
+            "type": "hud",
+            "bounds": {
+              "x": 595.5,
+              "y": 73.5,
+              "w": 159,
+              "h": 69
+            },
+            "x": 675,
+            "y": 108,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          },
+          {
+            "id": 21,
+            "type": "hud",
+            "bounds": {
+              "x": 361.5,
+              "y": 169.5,
+              "w": 627,
+              "h": 45
+            },
+            "x": 675,
+            "y": 192,
+            "vx": 0,
+            "vy": 0,
+            "health": null
+          }
+        ],
+        "hud": [
+          {
+            "x": 4.800000000000004,
+            "y": 1810.8000000000002,
+            "w": 98.39999999999998,
+            "h": 98.39999999999964
+          },
+          {
+            "x": 70.80000000000001,
+            "y": 1810.8000000000002,
+            "w": 98.39999999999998,
+            "h": 98.39999999999964
+          },
+          {
+            "x": 136.8,
+            "y": 1810.8000000000002,
+            "w": 98.4,
+            "h": 98.39999999999964
+          },
+          {
+            "x": 30,
+            "y": 30,
+            "w": 468,
+            "h": 60
+          },
+          {
+            "x": 595.5,
+            "y": 73.5,
+            "w": 159,
+            "h": 69
+          },
+          {
+            "x": 361.5,
+            "y": 169.5,
+            "w": 627,
+            "h": 45
+          }
+        ],
+        "regions": [
+          {
+            "id": 1,
+            "x": 232.85571712862335,
+            "y": 401.43935152730387,
+            "radius": 179.73506473629428,
+            "weight": 0.6451073567585229
+          },
+          {
+            "id": 2,
+            "x": 361.06011087961406,
+            "y": 638.1400291447495,
+            "radius": 179.73506473629425,
+            "weight": 0.7287227810300582
+          },
+          {
+            "id": 3,
+            "x": 642.6516441837973,
+            "y": 324.1937222530154,
+            "radius": 179.7350647362943,
+            "weight": 0.6488173353054891
+          },
+          {
+            "id": 4,
+            "x": 970.183436350154,
+            "y": 691.086854353081,
+            "radius": 179.73506473629428,
+            "weight": 0.7462663932409603
+          },
+          {
+            "id": 5,
+            "x": 1132.4897901215147,
+            "y": 387.79553769026177,
+            "radius": 179.73506473629428,
+            "weight": 0.6392904820594218
+          },
+          {
+            "id": 6,
+            "x": 180.00000000000003,
+            "y": 1455.631274278145,
+            "radius": 118.52636354360402,
+            "weight": 1
+          },
+          {
+            "id": 7,
+            "x": 495,
+            "y": 1698.631274278145,
+            "radius": 118.52636354360399,
+            "weight": 1
+          },
+          {
+            "id": 8,
+            "x": 810,
+            "y": 380.0133134665494,
+            "radius": 115.44698818414572,
+            "weight": 1
+          },
+          {
+            "id": 9,
+            "x": 1125,
+            "y": 282.1550055282473,
+            "radius": 118.40456542353958,
+            "weight": 1
+          },
+          {
+            "id": 10,
+            "x": 180.00000000000003,
+            "y": 507.6312901691259,
+            "radius": 118.52636239461454,
+            "weight": 1
+          },
+          {
+            "id": 11,
+            "x": 495,
+            "y": 750.6312742781599,
+            "radius": 118.52636354360396,
+            "weight": 1
+          },
+          {
+            "id": 12,
+            "x": 810,
+            "y": 993.631274278145,
+            "radius": 118.52636354360413,
+            "weight": 1
+          },
+          {
+            "id": 13,
+            "x": 1125,
+            "y": 1236.631274278145,
+            "radius": 118.52636354360413,
+            "weight": 1
+          },
+          {
+            "id": 17,
+            "x": 675,
+            "y": 1447.459716796875,
+            "radius": 145.79393923933998,
+            "weight": 1
+          },
+          {
+            "id": 18,
+            "x": 1020,
+            "y": 990,
+            "radius": 82.79064427674759,
+            "weight": 0.65
+          }
+        ],
+        "scene": "LabDemoScene",
+        "shootingDirection": {
+          "x": 0,
+          "y": -1
+        }
+      },
+      "focus": {
+        "x": 0.5,
+        "y": 0.7538852691650391
+      },
+      "settings": {
+        "geometry": "gameplay-aware",
+        "tracking": "player",
+        "inner": 0.16,
+        "outer": 0.38,
+        "high": 1,
+        "middle": 0.5,
+        "peripheral": 0.25,
+        "bottom": 0.35,
+        "middleCoverage": 0.35,
+        "top": 0.3,
+        "smooth": true,
+        "transition": 0.07,
+        "corridorWidth": 0.24,
+        "corridorLength": 0.55,
+        "forwardOffset": 0.04,
+        "prediction": 0.15,
+        "temporalMs": 220,
+        "heatmap": true,
+        "boundaries": true,
+        "marker": true,
+        "protectHud": true,
+        "targetMs": 16.666666666666668,
+        "minInner": 0.07,
+        "maxInner": 0.25,
+        "minPeripheral": 0.125,
+        "maxPeripheral": 0.5
+      },
+      "options": {
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "trials": 2
+      }
+    },
+    "results": [
+      {
+        "geometry": "uniform",
+        "trial": 1,
+        "cpu": {
+          "count": 16,
+          "mean": 0.08125001192092896,
+          "median": 0.10000002384185791,
+          "p95": 0.20000004768371582,
+          "min": 0,
+          "max": 0.20000004768371582,
+          "fps": 12307.69050191872
+        },
+        "interval": {
+          "count": 16,
+          "mean": 16.668750002980232,
+          "median": 16.75,
+          "p95": 18.199999928474426,
+          "min": 15.5,
+          "max": 18.199999928474426,
+          "fps": 59.992500926656675
+        },
+        "theoretical": {
+          "samples": 2592000,
+          "reduction": 0
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "uniform",
+        "trial": 2,
+        "cpu": {
+          "count": 17,
+          "mean": 0.08823528009302475,
+          "median": 0.10000002384185791,
+          "p95": 0.20000004768371582,
+          "min": 0,
+          "max": 0.20000004768371582,
+          "fps": 11333.33513471844
+        },
+        "interval": {
+          "count": 17,
+          "mean": 16.647058823529413,
+          "median": 16.700000047683716,
+          "p95": 18.100000023841858,
+          "min": 15,
+          "max": 18.100000023841858,
+          "fps": 60.070671378091866
+        },
+        "theoretical": {
+          "samples": 2592000,
+          "reduction": 0
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "radial",
+        "trial": 1,
+        "cpu": {
+          "count": 3,
+          "mean": 59.50000003973643,
+          "median": 59.90000009536743,
+          "p95": 60,
+          "min": 58.60000002384186,
+          "max": 60,
+          "fps": 16.806722677851443
+        },
+        "interval": {
+          "count": 3,
+          "mean": 79.53333334128062,
+          "median": 77.39999997615814,
+          "p95": 86.39999997615814,
+          "min": 74.80000007152557,
+          "max": 86.39999997615814,
+          "fps": 12.573344508383185
+        },
+        "theoretical": {
+          "samples": 516946.5747235963,
+          "reduction": 80.0560735060341
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "radial",
+        "trial": 2,
+        "cpu": {
+          "count": 3,
+          "mean": 58.96666669845581,
+          "median": 56.60000002384186,
+          "p95": 64.20000004768372,
+          "min": 56.10000002384186,
+          "max": 64.20000004768372,
+          "fps": 16.958733738737642
+        },
+        "interval": {
+          "count": 3,
+          "mean": 78.73333330949147,
+          "median": 79.60000002384186,
+          "p95": 82.79999995231628,
+          "min": 73.79999995231628,
+          "max": 82.79999995231628,
+          "fps": 12.701100765912166
+        },
+        "theoretical": {
+          "samples": 516946.5747235963,
+          "reduction": 80.0560735060341
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "vertical",
+        "trial": 1,
+        "cpu": {
+          "count": 4,
+          "mean": 58.07499998807907,
+          "median": 58.15000003576279,
+          "p95": 58.89999997615814,
+          "min": 57.09999990463257,
+          "max": 58.89999997615814,
+          "fps": 17.219113219203923
+        },
+        "interval": {
+          "count": 4,
+          "mean": 72.75,
+          "median": 73.35000002384186,
+          "p95": 74.5,
+          "min": 69.79999995231628,
+          "max": 74.5,
+          "fps": 13.745704467353951
+        },
+        "theoretical": {
+          "samples": 1247679.329193243,
+          "reduction": 51.86422341075452
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "vertical",
+        "trial": 2,
+        "cpu": {
+          "count": 4,
+          "mean": 55.32500001788139,
+          "median": 55.15000003576279,
+          "p95": 56,
+          "min": 55,
+          "max": 56,
+          "fps": 18.075011291040102
+        },
+        "interval": {
+          "count": 4,
+          "mean": 69.6749999821186,
+          "median": 69.44999998807907,
+          "p95": 71,
+          "min": 68.79999995231628,
+          "max": 71,
+          "fps": 14.352350201028203
+        },
+        "theoretical": {
+          "samples": 1247679.329193243,
+          "reduction": 51.86422341075452
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "player-vertical",
+        "trial": 1,
+        "cpu": {
+          "count": 3,
+          "mean": 64.99999996026357,
+          "median": 68.69999992847443,
+          "p95": 72.39999997615814,
+          "min": 53.89999997615814,
+          "max": 72.39999997615814,
+          "fps": 15.384615394020457
+        },
+        "interval": {
+          "count": 3,
+          "mean": 76,
+          "median": 75.30000007152557,
+          "p95": 86.29999995231628,
+          "min": 66.39999997615814,
+          "max": 86.29999995231628,
+          "fps": 13.157894736842104
+        },
+        "theoretical": {
+          "samples": 1214339.2741902694,
+          "reduction": 53.150490964881584
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "player-vertical",
+        "trial": 2,
+        "cpu": {
+          "count": 3,
+          "mean": 68.59999998410542,
+          "median": 68.39999997615814,
+          "p95": 76,
+          "min": 61.39999997615814,
+          "max": 76,
+          "fps": 14.5772594785962
+        },
+        "interval": {
+          "count": 3,
+          "mean": 91.43333331743877,
+          "median": 93.79999995231628,
+          "p95": 99.5,
+          "min": 81,
+          "max": 99.5,
+          "fps": 10.936930370111241
+        },
+        "theoretical": {
+          "samples": 1214339.2741902694,
+          "reduction": 53.150490964881584
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "directional",
+        "trial": 1,
+        "cpu": {
+          "count": 4,
+          "mean": 47.94999998807907,
+          "median": 48.09999996423721,
+          "p95": 48.700000047683716,
+          "min": 46.89999997615814,
+          "max": 48.700000047683716,
+          "fps": 20.85505735659253
+        },
+        "interval": {
+          "count": 4,
+          "mean": 62.349999994039536,
+          "median": 62.55000001192093,
+          "p95": 63.299999952316284,
+          "min": 61,
+          "max": 63.299999952316284,
+          "fps": 16.03849238324935
+        },
+        "theoretical": {
+          "samples": 710272.9131787667,
+          "reduction": 72.59749563353523
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "directional",
+        "trial": 2,
+        "cpu": {
+          "count": 4,
+          "mean": 46.825000047683716,
+          "median": 46.65000003576279,
+          "p95": 48.60000002384186,
+          "min": 45.40000009536743,
+          "max": 48.60000002384186,
+          "fps": 21.356113165652133
+        },
+        "interval": {
+          "count": 4,
+          "mean": 60.150000005960464,
+          "median": 60.30000001192093,
+          "p95": 60.59999990463257,
+          "min": 59.40000009536743,
+          "max": 60.59999990463257,
+          "fps": 16.62510390525198
+        },
+        "theoretical": {
+          "samples": 710272.9131787667,
+          "reduction": 72.59749563353523
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "gameplay-aware",
+        "trial": 1,
+        "cpu": {
+          "count": 3,
+          "mean": 64.86666667461395,
+          "median": 63.300000071525574,
+          "p95": 69.89999997615814,
+          "min": 61.39999997615814,
+          "max": 69.89999997615814,
+          "fps": 15.416238435932417
+        },
+        "interval": {
+          "count": 3,
+          "mean": 92.56666668256123,
+          "median": 84,
+          "p95": 112.39999997615814,
+          "min": 81.30000007152557,
+          "max": 112.39999997615814,
+          "fps": 10.803024845102167
+        },
+        "theoretical": {
+          "samples": 1360790.142050102,
+          "reduction": 47.50038032214113
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      },
+      {
+        "geometry": "gameplay-aware",
+        "trial": 2,
+        "cpu": {
+          "count": 3,
+          "mean": 60.20000000794729,
+          "median": 60,
+          "p95": 62.10000002384186,
+          "min": 58.5,
+          "max": 62.10000002384186,
+          "fps": 16.611295678870185
+        },
+        "interval": {
+          "count": 3,
+          "mean": 76.29999999205272,
+          "median": 76.20000004768372,
+          "p95": 77.59999990463257,
+          "min": 75.10000002384186,
+          "max": 77.59999990463257,
+          "fps": 13.106159896515837
+        },
+        "theoretical": {
+          "samples": 1360790.142050102,
+          "reduction": 47.50038032214113
+        },
+        "width": 1350,
+        "height": 1920,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "stress": false,
+        "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+      }
+    ]
+  }
+}

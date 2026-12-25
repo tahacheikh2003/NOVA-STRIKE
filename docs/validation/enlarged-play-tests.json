@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Enlarged live canvas, keyboard focus, diagonal movement and Space shooting; only selected preview rendered; native HD/world sizes unchanged",
+    "Original/processed switch stays in the same game; Escape restores dashboard and prior preview rate",
+    "All six preview geometries support enlarge/back navigation",
+    "Mouse focus and resize preserve aspect mapping; Normal game returns to the same player/game instance",
+    "L returns directly from enlarged view to normal gameplay",
+    "Normal game also launches regular gameplay when enlarged view was entered from the menu-controlled demo"
+  ],
+  "errors": []
+}

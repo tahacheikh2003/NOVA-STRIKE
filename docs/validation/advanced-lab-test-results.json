@@ -1,0 +1,651 @@
+{
+  "checks": [
+    "Main menu lab entry launches controlled scenario with current HD assets",
+    "Six geometries compare the same frozen HD source; uniform baseline is pixel-identical",
+    "Fixed/player/mouse/adaptive/predictive tracking, moving vertical bands, pointer mapping and resize",
+    "Actual PNG/JPEG/tiled/ROI encoding, regional metrics, full metadata bytes, independent package decoding, error and tile views",
+    "Measured equal-byte and equal-ROI-PSNR searches; real infeasible budgets remain unmatched (current-asset reduced functional fixture)",
+    "Repeated benchmark path: two measured trials for all six geometries on one shared frozen state",
+    "Six isolated same-frame benchmarks record measured CPU/rAF data; cancellation restores scene",
+    "JSON and CSV export include actual current-frame results and benchmark conditions",
+    "Downloaded .nsroi package imports through UI without a reference; stale comparison metrics are cleared",
+    "Repeated open/close restores menu without accumulating capture or legacy post-render listeners",
+    "Clean capture excludes legacy RGB/pixelation/CSS effects; close/demo restores original pause/filter state; M/B/V/Space audio controls remain available"
+  ],
+  "measurements": {
+    "frameId": 112,
+    "width": 1350,
+    "height": 1920,
+    "pngBytes": 3445058,
+    "rows": [
+      {
+        "kind": "uniform",
+        "bytes": 60521,
+        "metadataBytes": 0,
+        "payloadBytes": 60521,
+        "encodeMs": 77.5,
+        "decodeMs": 43.800000071525574,
+        "metrics": {
+          "global": {
+            "components": 7776000,
+            "mse": 6.860021090534979,
+            "psnr": 39.76754909958698
+          },
+          "high": {
+            "components": 1704183,
+            "mse": 18.851630957473464,
+            "psnr": 35.37731431514962
+          },
+          "medium": {
+            "components": 34992,
+            "mse": 18.009830818472793,
+            "psnr": 35.57570727723491
+          },
+          "background": {
+            "components": 6036825,
+            "mse": 3.4101858178761186,
+            "psnr": 42.80302316925392
+          }
+        },
+        "quality": 0.5,
+        "qualities": null,
+        "matched": null,
+        "deviation": null,
+        "psnrDeviation": null,
+        "pngRatio": 56.92334892020951,
+        "rawRgbRatio": 128.48432775400275
+      },
+      {
+        "kind": "tiled",
+        "bytes": 198169,
+        "metadataBytes": 12265,
+        "payloadBytes": 185904,
+        "encodeMs": 717.8999999761581,
+        "decodeMs": 261.39999997615814,
+        "metrics": {
+          "global": {
+            "components": 7776000,
+            "mse": 6.878717206790124,
+            "psnr": 39.75572905474871
+          },
+          "high": {
+            "components": 1704183,
+            "mse": 18.915580662405386,
+            "psnr": 35.3626068324825
+          },
+          "medium": {
+            "components": 34992,
+            "mse": 18.08319044352995,
+            "psnr": 35.558053047627645
+          },
+          "background": {
+            "components": 6036825,
+            "mse": 3.415790088332857,
+            "psnr": 42.79589186871967
+          }
+        },
+        "quality": 0.5,
+        "qualities": null,
+        "matched": null,
+        "deviation": null,
+        "psnrDeviation": null,
+        "pngRatio": 17.384444590223495,
+        "rawRgbRatio": 39.23923519823989
+      },
+      {
+        "kind": "roi",
+        "bytes": 347402,
+        "metadataBytes": 12416,
+        "payloadBytes": 334986,
+        "encodeMs": 721,
+        "decodeMs": 231.10000002384186,
+        "metrics": {
+          "global": {
+            "components": 7776000,
+            "mse": 12.89041975308642,
+            "psnr": 37.02813301273927
+          },
+          "high": {
+            "components": 1704183,
+            "mse": 5.403103422578444,
+            "psnr": 40.804370802757354
+          },
+          "medium": {
+            "components": 34992,
+            "mse": 16.447845221764975,
+            "psnr": 35.96971350350495
+          },
+          "background": {
+            "components": 6036825,
+            "mse": 14.9834530568635,
+            "psnr": 36.3746844932517
+          }
+        },
+        "quality": null,
+        "qualities": [
+          0.15,
+          0.6,
+          0.95
+        ],
+        "matched": null,
+        "deviation": null,
+        "psnrDeviation": null,
+        "pngRatio": 9.916632604302796,
+        "rawRgbRatio": 22.383290827341234
+      }
+    ]
+  },
+  "benchmark": [
+    {
+      "geometry": "uniform",
+      "trial": 1,
+      "cpu": {
+        "count": 31,
+        "mean": 0.10645162290142428,
+        "median": 0.10000002384185791,
+        "p95": 0.20000004768371582,
+        "min": 0,
+        "max": 0.20000004768371582,
+        "fps": 9393.938511637481
+      },
+      "interval": {
+        "count": 31,
+        "mean": 16.62580645084381,
+        "median": 16.600000023841858,
+        "p95": 17.700000047683716,
+        "min": 14.799999952316284,
+        "max": 18.100000023841858,
+        "fps": 60.14745828760967
+      },
+      "theoretical": {
+        "samples": 2592000,
+        "reduction": 0
+      },
+      "width": 1350,
+      "height": 1920,
+      "warmup": 0.15,
+      "seconds": 0.5,
+      "stress": false,
+      "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+    },
+    {
+      "geometry": "radial",
+      "trial": 1,
+      "cpu": {
+        "count": 8,
+        "mean": 50.474999994039536,
+        "median": 49.799999952316284,
+        "p95": 52.699999928474426,
+        "min": 49.10000002384186,
+        "max": 52.699999928474426,
+        "fps": 19.811788016207775
+      },
+      "interval": {
+        "count": 8,
+        "mean": 64.08750000596046,
+        "median": 63.64999997615814,
+        "p95": 69.40000009536743,
+        "min": 61.39999997615814,
+        "max": 69.40000009536743,
+        "fps": 15.603666860261281
+      },
+      "theoretical": {
+        "samples": 516946.5747235963,
+        "reduction": 80.0560735060341
+      },
+      "width": 1350,
+      "height": 1920,
+      "warmup": 0.15,
+      "seconds": 0.5,
+      "stress": false,
+      "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+    },
+    {
+      "geometry": "vertical",
+      "trial": 1,
+      "cpu": {
+        "count": 8,
+        "mean": 55.837500005960464,
+        "median": 55.55000001192093,
+        "p95": 58.10000002384186,
+        "min": 54.39999997615814,
+        "max": 58.10000002384186,
+        "fps": 17.909111258441968
+      },
+      "interval": {
+        "count": 8,
+        "mean": 69.21250000596046,
+        "median": 69.64999997615814,
+        "p95": 71.60000002384186,
+        "min": 67,
+        "max": 71.60000002384186,
+        "fps": 14.448257177733526
+      },
+      "theoretical": {
+        "samples": 1247679.329193243,
+        "reduction": 51.86422341075452
+      },
+      "width": 1350,
+      "height": 1920,
+      "warmup": 0.15,
+      "seconds": 0.5,
+      "stress": false,
+      "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+    },
+    {
+      "geometry": "player-vertical",
+      "trial": 1,
+      "cpu": {
+        "count": 8,
+        "mean": 56.39999997615814,
+        "median": 56.09999996423721,
+        "p95": 59.5,
+        "min": 54,
+        "max": 59.5,
+        "fps": 17.730496461395887
+      },
+      "interval": {
+        "count": 8,
+        "mean": 71.88750000298023,
+        "median": 72.34999996423721,
+        "p95": 74.60000002384186,
+        "min": 67.70000004768372,
+        "max": 74.60000002384186,
+        "fps": 13.910624238686045
+      },
+      "theoretical": {
+        "samples": 1214339.2741902694,
+        "reduction": 53.150490964881584
+      },
+      "width": 1350,
+      "height": 1920,
+      "warmup": 0.15,
+      "seconds": 0.5,
+      "stress": false,
+      "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+    },
+    {
+      "geometry": "directional",
+      "trial": 1,
+      "cpu": {
+        "count": 8,
+        "mean": 50.775000020861626,
+        "median": 49.55000001192093,
+        "p95": 57.60000002384186,
+        "min": 44.89999997615814,
+        "max": 57.60000002384186,
+        "fps": 19.694731651189283
+      },
+      "interval": {
+        "count": 8,
+        "mean": 62.79999999701977,
+        "median": 60.44999998807907,
+        "p95": 71.30000007152557,
+        "min": 58.199999928474426,
+        "max": 71.30000007152557,
+        "fps": 15.92356687973656
+      },
+      "theoretical": {
+        "samples": 710272.9131787667,
+        "reduction": 72.59749563353523
+      },
+      "width": 1350,
+      "height": 1920,
+      "warmup": 0.15,
+      "seconds": 0.5,
+      "stress": false,
+      "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+    },
+    {
+      "geometry": "gameplay-aware",
+      "trial": 1,
+      "cpu": {
+        "count": 7,
+        "mean": 62.642857142857146,
+        "median": 62.5,
+        "p95": 70.29999995231628,
+        "min": 56.700000047683716,
+        "max": 70.29999995231628,
+        "fps": 15.96351197263398
+      },
+      "interval": {
+        "count": 7,
+        "mean": 76.19999999659402,
+        "median": 74.39999997615814,
+        "p95": 86.60000002384186,
+        "min": 72.29999995231628,
+        "max": 86.60000002384186,
+        "fps": 13.12335958063908
+      },
+      "theoretical": {
+        "samples": 1315907.8368824848,
+        "reduction": 49.23195073755845
+      },
+      "width": 1350,
+      "height": 1920,
+      "warmup": 0.15,
+      "seconds": 0.5,
+      "stress": false,
+      "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+    }
+  ],
+  "errors": [],
+  "logs": [
+    {
+      "type": "log",
+      "text": "%c %c %c %c %c Phaser v3.80.1 (Canvas | Web Audio) %c https://phaser.io background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Source #19 frozen. Normal gameplay continues behind this experiment."
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Live clean-frame capture resumed."
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Clean frame #112 captured at 1350×1920. Compression uses only this frozen reference."
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 1/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 16/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 32/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 48/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 64/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 80/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 96/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 112/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 128/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 144/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 160/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding roi: tile 165/165 · q 0.150 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding uniform · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 1/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 16/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 32/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 48/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 64/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 80/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 96/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 112/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 128/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 144/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 160/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Encoding tiled: tile 165/165 · q 0.500 …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Decoding roi and measuring current-frame RGB errors …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Decoding uniform and measuring current-frame RGB errors …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Decoding tiled and measuring current-frame RGB errors …"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Comparison complete. All methods used the same captured frame and semantic masks."
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS uniform · trial 1/1 · warm-up 0.15s, measurement 0.5s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS radial · trial 1/1 · warm-up 0.15s, measurement 0.5s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS vertical · trial 1/1 · warm-up 0.15s, measurement 0.5s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS player-vertical · trial 1/1 · warm-up 0.15s, measurement 0.5s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS directional · trial 1/1 · warm-up 0.15s, measurement 0.5s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS gameplay-aware · trial 1/1 · warm-up 0.15s, measurement 0.5s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Measured benchmark complete. CPU compositing cost and theoretical sample reduction are reported separately."
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS uniform · trial 1/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS uniform · trial 2/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS radial · trial 1/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS radial · trial 2/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS vertical · trial 1/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS vertical · trial 2/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS player-vertical · trial 1/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS player-vertical · trial 2/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS directional · trial 1/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS directional · trial 2/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS gameplay-aware · trial 1/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS gameplay-aware · trial 2/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Measured benchmark complete. CPU compositing cost and theoretical sample reduction are reported separately."
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS uniform · trial 1/2 · warm-up 0.05s, measurement 0.25s"
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Operation cancelled; current source and game state preserved."
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Operation cancelled."
+    },
+    {
+      "type": "log",
+      "text": "LABSTATUS Decoded nova-demo.nsroi independently: 1350×1920 · 347402 total bytes · 646.70 ms. No uncompressed reference was used."
+    },
+    {
+      "type": "log",
+      "text": "Image Mode: Grayscale"
+    },
+    {
+      "type": "log",
+      "text": "Resolution Factor: 2"
+    },
+    {
+      "type": "log",
+      "text": "RGB Mode: Red"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "log",
+      "text": "Image Mode: Negative"
+    },
+    {
+      "type": "log",
+      "text": "Image Mode: Original RGB"
+    },
+    {
+      "type": "log",
+      "text": "Resolution Factor: 4"
+    },
+    {
+      "type": "log",
+      "text": "RGB Mode: Green"
+    },
+    {
+      "type": "log",
+      "text": "Resolution Factor: 8"
+    },
+    {
+      "type": "log",
+      "text": "RGB Mode: Blue"
+    },
+    {
+      "type": "log",
+      "text": "Resolution Factor: 1"
+    },
+    {
+      "type": "log",
+      "text": "RGB Mode: Original"
+    },
+    {
+      "type": "log",
+      "text": "Original Sound"
+    },
+    {
+      "type": "log",
+      "text": "Synthetic Sound"
+    },
+    {
+      "type": "log",
+      "text": "Sampling Rate: 8000 Hz | Bit Depth: 8 bits | Levels: 256"
+    },
+    {
+      "type": "log",
+      "text": "Sampling Rate: 3000 Hz | Bit Depth: 2 bits | Levels: 4"
+    },
+    {
+      "type": "log",
+      "text": "Sampling Rate: 44100 Hz | Bit Depth: 16 bits | Levels: 65536"
+    }
+  ]
+}

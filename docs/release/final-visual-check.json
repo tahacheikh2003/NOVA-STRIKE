@@ -1,0 +1,12 @@
+{
+  "gamePageErrors": [],
+  "sameRoundHomeGuide": true,
+  "singleActiveGameScene": true,
+  "defaultPath": "optimized",
+  "slideDimensions": [
+    1920,
+    1080
+  ],
+  "slideTextOutsideCanvas": [],
+  "slideTextCount": 71
+}

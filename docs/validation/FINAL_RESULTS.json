@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-25",
+  "baseline": "0c3b3d83b92837159e3253bdf612fffad6e26d1a",
+  "unit": {
+    "command": "npm --offline test",
+    "passed": 9,
+    "failed": 0
+  },
+  "syntax": {
+    "checked": 51,
+    "failed": 0
+  },
+  "build": {
+    "status": "not-applicable",
+    "reason": "No build script or bundler"
+  },
+  "browser": {
+    "engine": "Headless Chromium 153.0.8010.12",
+    "transport": "Playwright request routes fulfilled from current local files; no remote access",
+    "passedSuites": [
+      "existing optional smoke",
+      "hd (8 groups)",
+      "gameplay plus audio state and game over",
+      "enlarge (6 groups)",
+      "lab (11 groups)",
+      "screenshots and repeated benchmark"
+    ],
+    "pageErrors": 0,
+    "collectedConsoleErrors": 0
+  },
+  "blocked": [
+    {
+      "check": "Direct localhost HTTP",
+      "reason": "Sandbox socket policy denied browser and shell access"
+    }
+  ],
+  "notPerformed": [
+    "Human listening",
+    "Firefox/Safari/mobile",
+    "Native fullscreen permission",
+    "Genuine GPU timing",
+    "Default full long benchmark",
+    "Remote state and licensing verification"
+  ],
+  "preservedAssets": 39,
+  "protectedFilesUnchanged": 87,
+  "productionSourceChanges": 0,
+  "documentationLinks": {
+    "checkedFiles": 6,
+    "broken": []
+  },
+  "noRemoteAccess": true,
+  "noCommits": true
+}

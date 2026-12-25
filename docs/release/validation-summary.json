@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-25",
+  "head": "0c3b3d83b92837159e3253bdf612fffad6e26d1a",
+  "branch": "main",
+  "unit": {
+    "passed": 10,
+    "failed": 0
+  },
+  "syntax": {
+    "checked": 64,
+    "failures": []
+  },
+  "build": "Not applicable: static ES modules, no build script",
+  "browser": {
+    "transport": "Local files fulfilled through Playwright routes; localhost sockets blocked by sandbox",
+    "passed": [
+      "Menu/navigation/guide and 24-run functional stress matrix",
+      "Default-optimized gameplay/image regressions",
+      "Actual overlaps/enemies/boss/score/health/audio/game-over",
+      "Enlarge & Play all paths",
+      "Original full Advanced Lab suite",
+      "Optional browser smoke with final isolated processing benchmark",
+      "48-run performance matrix and actual GameScene paired profile",
+      "Nine background frames and 12 hard/smooth foveation cases: exact RGBA equality"
+    ],
+    "pageErrors": []
+  },
+  "preservation": {
+    "assets": 39,
+    "protectedFiles": 68,
+    "failures": []
+  },
+  "unverified": [
+    "GPU timing/utilization",
+    "Human audio listening",
+    "Other browsers/mobile",
+    "Native fullscreen permission",
+    "Statistically robust long classroom trials"
+  ],
+  "remoteAccess": false,
+  "commits": false,
+  "documentationLinks": {
+    "checkedFiles": 6,
+    "broken": []
+  },
+  "finalVisual": {
+    "gamePageErrors": [],
+    "sameRoundHomeGuide": true,
+    "singleActiveGameScene": true,
+    "defaultPath": "optimized",
+    "slideDimensions": [
+      1920,
+      1080
+    ],
+    "slideTextOutsideCanvas": [],
+    "slideTextCount": 71
+  }
+}

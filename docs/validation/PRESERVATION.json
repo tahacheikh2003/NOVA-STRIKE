@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-25",
+  "baseline": "0c3b3d83b92837159e3253bdf612fffad6e26d1a",
+  "assetsPreserved": 39,
+  "protectedCount": 87,
+  "protectedChanged": [],
+  "missing": [],
+  "existingFilesModified": [
+    ".gitignore",
+    "docs/DEMO_GUIDE.md",
+    "PROJECT_CONTEXT.md",
+    "README.md",
+    "tests/browser-smoke.mjs"
+  ],
+  "syntaxChecked": 51,
+  "syntaxFailures": []
+}

@@ -1,0 +1,10 @@
+{
+  "platform": "win32",
+  "architecture": "x64",
+  "node": "v24.15.0",
+  "osReportedCpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+  "logicalCpuCount": 8,
+  "osReportedMemoryBytes": 21302267904,
+  "gpu": "Not measured / Canvas GPU timing unavailable",
+  "note": "OS-reported execution environment; does not establish CPU/GPU utilization or controlled external machine load"
+}

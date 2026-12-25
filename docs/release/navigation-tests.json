@@ -1,0 +1,1220 @@
+{
+  "checks": [
+    "Menu sections, five named labs, Home/Back and integrated guided demo",
+    "All eight modes, three actual sprite workloads, seed/output/measurement parity, metrics and paired deltas",
+    "Benchmark cancellation, drawing instrumentation cleanup and Home restoration",
+    "Enlarge/Escape retained; Home/Play resumes the same player and round"
+  ],
+  "errors": [],
+  "benchmark": {
+    "date": "2026-12-25T00:30:18.316Z",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+    "renderer": "Phaser.CANVAS",
+    "seed": 1313822273,
+    "method": "Same seeded deterministic frame-index replay, identical asset/draw workload per stress, same output resolution, alternating mode order per trial. Same machine/session; external scheduling and thermal load are uncontrolled.",
+    "optimized": "Full-quality animated-background composite reuse. Foveated modes use bounded Canvas passes on a full-resolution source.",
+    "metrics": "CPU wall time includes rendering and processing with identical draw/readback counters. 1% low = reciprocal mean slowest ceil(1%) intervals; drops >25ms; stability = frame CV. Internal rasterized pixels, hardware utilization and GPU time unavailable.",
+    "rows": [
+      {
+        "mode": "baseline",
+        "frame": {
+          "count": 2,
+          "mean": 111.45000004768372,
+          "median": 111.45000004768372,
+          "p95": 112.5,
+          "min": 110.40000009536743,
+          "max": 112.5,
+          "fps": 8.972633464083907,
+          "currentFps": 9.057971006668158,
+          "low1Fps": 8.88888888888889,
+          "drops": 2,
+          "stabilityCv": 0.9421264709439598
+        },
+        "cpu": {
+          "count": 3,
+          "mean": 97.56666672229767,
+          "median": 101.90000009536743,
+          "p95": 102.40000009536743,
+          "min": 88.39999997615814,
+          "max": 102.40000009536743,
+          "fps": 10.24940211236572
+        },
+        "drawImageCalls": 32,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 0,
+        "improvement": {
+          "cpuPercent": 0,
+          "frameTimePercent": 0,
+          "fpsPercent": 0,
+          "stabilityPercent": 0
+        },
+        "stress": "normal",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 327.10000002384186,
+        "seed": 1313822273,
+        "spriteCount": 24,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "uniform",
+        "frame": {
+          "count": 2,
+          "mean": 95.85000002384186,
+          "median": 95.85000002384186,
+          "p95": 96.90000009536743,
+          "min": 94.79999995231628,
+          "max": 96.90000009536743,
+          "fps": 10.432968176851942,
+          "currentFps": 10.548523212056885,
+          "low1Fps": 10.319917430503777,
+          "drops": 2,
+          "stabilityCv": 1.0954617331918575
+        },
+        "cpu": {
+          "count": 3,
+          "mean": 89.16666666666667,
+          "median": 90.39999997615814,
+          "p95": 91.10000002384186,
+          "min": 86,
+          "max": 91.10000002384186,
+          "fps": 11.214953271028037
+        },
+        "drawImageCalls": 36,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 0,
+        "improvement": {
+          "cpuPercent": 8.609497831405651,
+          "frameTimePercent": 13.997308225363321,
+          "fpsPercent": 16.275430380763154,
+          "stabilityPercent": -16.275443581822294
+        },
+        "stress": "normal",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 283.39999997615814,
+        "seed": 1313822273,
+        "spriteCount": 24,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "radial",
+        "frame": {
+          "count": 1,
+          "mean": 157,
+          "median": 157,
+          "p95": 157,
+          "min": 157,
+          "max": 157,
+          "fps": 6.369426751592357,
+          "currentFps": 6.369426751592357,
+          "low1Fps": 6.369426751592357,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 140.44999998807907,
+          "median": 140.44999998807907,
+          "p95": 141.5,
+          "min": 139.39999997615814,
+          "max": 141.5,
+          "fps": 7.119971520718239
+        },
+        "drawImageCalls": 45,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 82.83898295990095,
+        "improvement": {
+          "cpuPercent": -43.95285265595831,
+          "frameTimePercent": -40.87034538611735,
+          "fpsPercent": -29.01273882313139,
+          "stabilityPercent": 100
+        },
+        "stress": "normal",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 306.2999999523163,
+        "seed": 1313822273,
+        "spriteCount": 24,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "vertical",
+        "frame": {
+          "count": 1,
+          "mean": 161.10000002384186,
+          "median": 161.10000002384186,
+          "p95": 161.10000002384186,
+          "min": 161.10000002384186,
+          "max": 161.10000002384186,
+          "fps": 6.207324642160185,
+          "currentFps": 6.207324642160185,
+          "low1Fps": 6.207324642160185,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 146.55000001192093,
+          "median": 146.55000001192093,
+          "p95": 146.60000002384186,
+          "min": 146.5,
+          "max": 146.60000002384186,
+          "fps": 6.823609688970701
+        },
+        "drawImageCalls": 45,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 51.86422341075452,
+        "improvement": {
+          "cpuPercent": -50.20498796893788,
+          "frameTimePercent": -44.54912512778417,
+          "fpsPercent": -30.81936683352591,
+          "stabilityPercent": 100
+        },
+        "stress": "normal",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 325,
+        "seed": 1313822273,
+        "spriteCount": 24,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "player-vertical",
+        "frame": {
+          "count": 1,
+          "mean": 176.09999990463257,
+          "median": 176.09999990463257,
+          "p95": 176.09999990463257,
+          "min": 176.09999990463257,
+          "max": 176.09999990463257,
+          "fps": 5.678591712331361,
+          "currentFps": 5.678591712331361,
+          "low1Fps": 5.678591712331361,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 163.75,
+          "median": 163.75,
+          "p95": 173.70000004768372,
+          "min": 153.79999995231628,
+          "max": 173.70000004768372,
+          "fps": 6.106870229007634
+        },
+        "drawImageCalls": 45,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 62.76335678208089,
+        "improvement": {
+          "cpuPercent": -67.83395958998868,
+          "frameTimePercent": -58.00807521694791,
+          "fpsPercent": -36.71209533898935,
+          "stabilityPercent": 100
+        },
+        "stress": "normal",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 364.89999997615814,
+        "seed": 1313822273,
+        "spriteCount": 24,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "directional",
+        "frame": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null,
+          "fps": null,
+          "currentFps": null,
+          "low1Fps": null,
+          "drops": 0,
+          "stabilityCv": null
+        },
+        "cpu": {
+          "count": 1,
+          "mean": 232,
+          "median": 232,
+          "p95": 232,
+          "min": 232,
+          "max": 232,
+          "fps": 4.310344827586207
+        },
+        "drawImageCalls": 45,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 73.63747711929408,
+        "improvement": {
+          "cpuPercent": -137.78612900688472,
+          "frameTimePercent": null,
+          "fpsPercent": -100,
+          "stabilityPercent": null
+        },
+        "stress": "normal",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 263.7999999523163,
+        "seed": 1313822273,
+        "spriteCount": 24,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "gameplay-aware",
+        "frame": {
+          "count": 1,
+          "mean": 198.10000002384186,
+          "median": 198.10000002384186,
+          "p95": 198.10000002384186,
+          "min": 198.10000002384186,
+          "max": 198.10000002384186,
+          "fps": 5.047955577383379,
+          "currentFps": 5.047955577383379,
+          "low1Fps": 5.047955577383379,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 182.05000001192093,
+          "median": 182.05000001192093,
+          "p95": 182.5,
+          "min": 181.60000002384186,
+          "max": 182.5,
+          "fps": 5.4929964291926305
+        },
+        "drawImageCalls": 45,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 44.918121722303596,
+        "improvement": {
+          "cpuPercent": -86.5903654678362,
+          "frameTimePercent": -77.74786894489463,
+          "fpsPercent": -43.7405350659917,
+          "stabilityPercent": 100
+        },
+        "stress": "normal",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 397.10000002384186,
+        "seed": 1313822273,
+        "spriteCount": 24,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "optimized",
+        "frame": {
+          "count": 10,
+          "mean": 24.239999997615815,
+          "median": 16.5,
+          "p95": 92.29999995231628,
+          "min": 14.900000095367432,
+          "max": 92.29999995231628,
+          "fps": 41.2541254165989,
+          "currentFps": 51.813471630604084,
+          "low1Fps": 10.83423619194601,
+          "drops": 1,
+          "stabilityCv": 93.73881436672191
+        },
+        "cpu": {
+          "count": 11,
+          "mean": 8.036363634196194,
+          "median": 0.5,
+          "p95": 82.79999995231628,
+          "min": 0.3999999761581421,
+          "max": 82.79999995231628,
+          "fps": 124.43438917383199
+        },
+        "drawImageCalls": 30.272727272727273,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 0,
+        "improvement": {
+          "cpuPercent": 91.76320775919305,
+          "frameTimePercent": 78.25033648519985,
+          "fpsPercent": 359.77722796470977,
+          "stabilityPercent": -9849.706038171358
+        },
+        "stress": "normal",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 260.7000000476837,
+        "seed": 1313822273,
+        "spriteCount": 24,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "baseline",
+        "frame": {
+          "count": 2,
+          "mean": 110.40000003576279,
+          "median": 110.40000003576279,
+          "p95": 116.90000009536743,
+          "min": 103.89999997615814,
+          "max": 116.90000009536743,
+          "fps": 9.05797101155853,
+          "currentFps": 9.624639078243208,
+          "low1Fps": 8.554319924586796,
+          "drops": 2,
+          "stabilityCv": 5.887681211502759
+        },
+        "cpu": {
+          "count": 3,
+          "mean": 82.96666665871938,
+          "median": 79.39999997615814,
+          "p95": 91.90000009536743,
+          "min": 77.59999990463257,
+          "max": 91.90000009536743,
+          "fps": 12.05303334788014
+        },
+        "drawImageCalls": 128,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 0,
+        "improvement": {
+          "cpuPercent": 0,
+          "frameTimePercent": 0,
+          "fpsPercent": 0,
+          "stabilityPercent": 0
+        },
+        "stress": "medium",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 330.8000000715256,
+        "seed": 1313822273,
+        "spriteCount": 120,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "uniform",
+        "frame": {
+          "count": 2,
+          "mean": 116.70000004768372,
+          "median": 116.70000004768372,
+          "p95": 123.90000009536743,
+          "min": 109.5,
+          "max": 123.90000009536743,
+          "fps": 8.568980287844038,
+          "currentFps": 9.132420091324201,
+          "low1Fps": 8.07102501396519,
+          "drops": 2,
+          "stabilityCv": 6.1696658481077895
+        },
+        "cpu": {
+          "count": 3,
+          "mean": 107.73333330949147,
+          "median": 104.59999990463257,
+          "p95": 114.30000007152557,
+          "min": 104.29999995231628,
+          "max": 114.30000007152557,
+          "fps": 9.28217821987597
+        },
+        "drawImageCalls": 132,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 0,
+        "improvement": {
+          "cpuPercent": -29.8513459057587,
+          "frameTimePercent": -5.706521748079817,
+          "fpsPercent": -5.39845759155676,
+          "stabilityPercent": -4.789400554739908
+        },
+        "stress": "medium",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 348.90000009536743,
+        "seed": 1313822273,
+        "spriteCount": 120,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "radial",
+        "frame": {
+          "count": 1,
+          "mean": 193.10000002384186,
+          "median": 193.10000002384186,
+          "p95": 193.10000002384186,
+          "min": 193.10000002384186,
+          "max": 193.10000002384186,
+          "fps": 5.17866390407318,
+          "currentFps": 5.17866390407318,
+          "low1Fps": 5.17866390407318,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 173.5,
+          "median": 173.5,
+          "p95": 177.5,
+          "min": 169.5,
+          "max": 177.5,
+          "fps": 5.763688760806916
+        },
+        "drawImageCalls": 141,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 82.83898295990095,
+        "improvement": {
+          "cpuPercent": -109.12012858572044,
+          "frameTimePercent": -74.9094202547911,
+          "fpsPercent": -42.827550480511746,
+          "stabilityPercent": 100
+        },
+        "stress": "medium",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 375.40000009536743,
+        "seed": 1313822273,
+        "spriteCount": 120,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "vertical",
+        "frame": {
+          "count": 1,
+          "mean": 179.10000002384186,
+          "median": 179.10000002384186,
+          "p95": 179.10000002384186,
+          "min": 179.10000002384186,
+          "max": 179.10000002384186,
+          "fps": 5.5834729194130635,
+          "currentFps": 5.5834729194130635,
+          "low1Fps": 5.5834729194130635,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 178.0999999642372,
+          "median": 178.0999999642372,
+          "p95": 189.79999995231628,
+          "min": 166.39999997615814,
+          "max": 189.79999995231628,
+          "fps": 5.614823134198774
+        },
+        "drawImageCalls": 141,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 51.86422341075452,
+        "improvement": {
+          "cpuPercent": -114.6645238826403,
+          "frameTimePercent": -62.22826083860916,
+          "fpsPercent": -38.358458949711725,
+          "stabilityPercent": 100
+        },
+        "stress": "medium",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 390.5,
+        "seed": 1313822273,
+        "spriteCount": 120,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "player-vertical",
+        "frame": {
+          "count": 1,
+          "mean": 208.70000004768372,
+          "median": 208.70000004768372,
+          "p95": 208.70000004768372,
+          "min": 208.70000004768372,
+          "max": 208.70000004768372,
+          "fps": 4.791566841262675,
+          "currentFps": 4.791566841262675,
+          "low1Fps": 4.791566841262675,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 182.9000000357628,
+          "median": 182.9000000357628,
+          "p95": 192.90000009536743,
+          "min": 172.89999997615814,
+          "max": 192.90000009536743,
+          "fps": 5.4674685609867035
+        },
+        "drawImageCalls": 141,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 62.76335678208089,
+        "improvement": {
+          "cpuPercent": -120.44997997583278,
+          "frameTimePercent": -89.0398550544183,
+          "fpsPercent": -47.1011020553241,
+          "stabilityPercent": 100
+        },
+        "stress": "medium",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 398.89999997615814,
+        "seed": 1313822273,
+        "spriteCount": 120,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "directional",
+        "frame": {
+          "count": 1,
+          "mean": 171,
+          "median": 171,
+          "p95": 171,
+          "min": 171,
+          "max": 171,
+          "fps": 5.847953216374269,
+          "currentFps": 5.847953216374269,
+          "low1Fps": 5.847953216374269,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 154.95000004768372,
+          "median": 154.95000004768372,
+          "p95": 157.20000004768372,
+          "min": 152.70000004768372,
+          "max": 157.20000004768372,
+          "fps": 6.453694738252752
+        },
+        "drawImageCalls": 141,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 73.63747711929408,
+        "improvement": {
+          "cpuPercent": -86.76175178287612,
+          "frameTimePercent": -54.89130429765086,
+          "fpsPercent": -35.43859647031417,
+          "stabilityPercent": 100
+        },
+        "stress": "medium",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 339.89999997615814,
+        "seed": 1313822273,
+        "spriteCount": 120,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "gameplay-aware",
+        "frame": {
+          "count": 1,
+          "mean": 179.09999990463257,
+          "median": 179.09999990463257,
+          "p95": 179.09999990463257,
+          "min": 179.09999990463257,
+          "max": 179.09999990463257,
+          "fps": 5.583472923129433,
+          "currentFps": 5.583472923129433,
+          "low1Fps": 5.583472923129433,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 172.5,
+          "median": 172.5,
+          "p95": 181.80000007152557,
+          "min": 163.19999992847443,
+          "max": 181.80000007152557,
+          "fps": 5.797101449275362
+        },
+        "drawImageCalls": 141,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 20.470178355342156,
+        "improvement": {
+          "cpuPercent": -107.91482525093242,
+          "frameTimePercent": -62.22826073062973,
+          "fpsPercent": -38.35845890868301,
+          "stabilityPercent": 100
+        },
+        "stress": "medium",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 371.60000002384186,
+        "seed": 1313822273,
+        "spriteCount": 120,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "optimized",
+        "frame": {
+          "count": 6,
+          "mean": 38.73333332935969,
+          "median": 38.5,
+          "p95": 49.199999928474426,
+          "min": 32.60000002384186,
+          "max": 49.199999928474426,
+          "fps": 25.817555940686486,
+          "currentFps": 29.850746268656717,
+          "low1Fps": 20.325203281580727,
+          "drops": 6,
+          "stabilityCv": 14.016711168419913
+        },
+        "cpu": {
+          "count": 7,
+          "mean": 1.0571428537368774,
+          "median": 1,
+          "p95": 1.399999976158142,
+          "min": 0.7000000476837158,
+          "max": 1.399999976158142,
+          "fps": 945.9459489936634
+        },
+        "drawImageCalls": 126,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 0,
+        "improvement": {
+          "cpuPercent": 98.72582219304363,
+          "frameTimePercent": 64.91545895216261,
+          "fpsPercent": 185.02581767750956,
+          "stabilityPercent": -138.0684460469
+        },
+        "stress": "medium",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 270.3000000715256,
+        "seed": 1313822273,
+        "spriteCount": 120,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "baseline",
+        "frame": {
+          "count": 1,
+          "mean": 151.20000004768372,
+          "median": 151.20000004768372,
+          "p95": 151.20000004768372,
+          "min": 151.20000004768372,
+          "max": 151.20000004768372,
+          "fps": 6.613756611670843,
+          "currentFps": 6.613756611670843,
+          "low1Fps": 6.613756611670843,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 79.05000001192093,
+          "median": 79.05000001192093,
+          "p95": 81.70000004768372,
+          "min": 76.39999997615814,
+          "max": 81.70000004768372,
+          "fps": 12.650221376966448
+        },
+        "drawImageCalls": 368,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 0,
+        "improvement": {
+          "cpuPercent": 0,
+          "frameTimePercent": 0,
+          "fpsPercent": 0,
+          "stabilityPercent": null
+        },
+        "stress": "high",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 292.10000002384186,
+        "seed": 1313822273,
+        "spriteCount": 360,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "uniform",
+        "frame": {
+          "count": 1,
+          "mean": 150.39999997615814,
+          "median": 150.39999997615814,
+          "p95": 150.39999997615814,
+          "min": 150.39999997615814,
+          "max": 150.39999997615814,
+          "fps": 6.648936171266775,
+          "currentFps": 6.648936171266775,
+          "low1Fps": 6.648936171266775,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 144.79999995231628,
+          "median": 144.79999995231628,
+          "p95": 145.79999995231628,
+          "min": 143.79999995231628,
+          "max": 145.79999995231628,
+          "fps": 6.906077350340521
+        },
+        "drawImageCalls": 372,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 0,
+        "improvement": {
+          "cpuPercent": -83.17520547815319,
+          "frameTimePercent": 0.5291005762389411,
+          "fpsPercent": 0.531914941258238,
+          "stabilityPercent": null
+        },
+        "stress": "high",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 304,
+        "seed": 1313822273,
+        "spriteCount": 360,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "radial",
+        "frame": {
+          "count": 1,
+          "mean": 213.20000004768372,
+          "median": 213.20000004768372,
+          "p95": 213.20000004768372,
+          "min": 213.20000004768372,
+          "max": 213.20000004768372,
+          "fps": 4.6904315186507635,
+          "currentFps": 4.6904315186507635,
+          "low1Fps": 4.6904315186507635,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 201.0999999642372,
+          "median": 201.0999999642372,
+          "p95": 206.09999990463257,
+          "min": 196.10000002384186,
+          "max": 206.09999990463257,
+          "fps": 4.972650423559601
+        },
+        "drawImageCalls": 381,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 82.83898295990095,
+        "improvement": {
+          "cpuPercent": -154.39595184555452,
+          "frameTimePercent": -41.00529099235923,
+          "fpsPercent": -29.080675415634737,
+          "stabilityPercent": null
+        },
+        "stress": "high",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 430.59999990463257,
+        "seed": 1313822273,
+        "spriteCount": 360,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "vertical",
+        "frame": {
+          "count": 1,
+          "mean": 223.79999995231628,
+          "median": 223.79999995231628,
+          "p95": 223.79999995231628,
+          "min": 223.79999995231628,
+          "max": 223.79999995231628,
+          "fps": 4.468275246707167,
+          "currentFps": 4.468275246707167,
+          "low1Fps": 4.468275246707167,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 206,
+          "median": 206,
+          "p95": 206.79999995231628,
+          "min": 205.20000004768372,
+          "max": 206.79999995231628,
+          "fps": 4.854368932038835
+        },
+        "drawImageCalls": 381,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 51.86422341075452,
+        "improvement": {
+          "cpuPercent": -160.5945603655088,
+          "frameTimePercent": -48.015872937656624,
+          "fpsPercent": -32.43967824848124,
+          "stabilityPercent": null
+        },
+        "stress": "high",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 445,
+        "seed": 1313822273,
+        "spriteCount": 360,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "player-vertical",
+        "frame": {
+          "count": 1,
+          "mean": 213.89999997615814,
+          "median": 213.89999997615814,
+          "p95": 213.89999997615814,
+          "min": 213.89999997615814,
+          "max": 213.89999997615814,
+          "fps": 4.675081814452841,
+          "currentFps": 4.675081814452841,
+          "low1Fps": 4.675081814452841,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 198.80000001192093,
+          "median": 198.80000001192093,
+          "p95": 200.70000004768372,
+          "min": 196.89999997615814,
+          "max": 200.70000004768372,
+          "fps": 5.030181086217483
+        },
+        "drawImageCalls": 381,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 62.76335678208089,
+        "improvement": {
+          "cpuPercent": -151.4864009891732,
+          "frameTimePercent": -41.46825390787092,
+          "fpsPercent": -29.312762943180516,
+          "stabilityPercent": null
+        },
+        "stress": "high",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 433,
+        "seed": 1313822273,
+        "spriteCount": 360,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "directional",
+        "frame": {
+          "count": 1,
+          "mean": 196.5,
+          "median": 196.5,
+          "p95": 196.5,
+          "min": 196.5,
+          "max": 196.5,
+          "fps": 5.089058524173028,
+          "currentFps": 5.089058524173028,
+          "low1Fps": 5.089058524173028,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 187.20000004768372,
+          "median": 187.20000004768372,
+          "p95": 187.40000009536743,
+          "min": 187,
+          "max": 187.40000009536743,
+          "fps": 5.341880340519654
+        },
+        "drawImageCalls": 381,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 73.63747711929408,
+        "improvement": {
+          "cpuPercent": -136.81214423713283,
+          "frameTimePercent": -29.96031741933207,
+          "fpsPercent": -23.053435090237294,
+          "stabilityPercent": null
+        },
+        "stress": "high",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 398.90000009536743,
+        "seed": 1313822273,
+        "spriteCount": 360,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "gameplay-aware",
+        "frame": {
+          "count": 1,
+          "mean": 232.70000004768372,
+          "median": 232.70000004768372,
+          "p95": 232.70000004768372,
+          "min": 232.70000004768372,
+          "max": 232.70000004768372,
+          "fps": 4.29737859817398,
+          "currentFps": 4.29737859817398,
+          "low1Fps": 4.29737859817398,
+          "drops": 1,
+          "stabilityCv": 0
+        },
+        "cpu": {
+          "count": 2,
+          "mean": 243.04999995231628,
+          "median": 243.04999995231628,
+          "p95": 268.09999990463257,
+          "min": 218,
+          "max": 268.09999990463257,
+          "fps": 4.11437975805879
+        },
+        "drawImageCalls": 381,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 11.978717997543376,
+        "improvement": {
+          "cpuPercent": -207.46363050684852,
+          "frameTimePercent": -53.902116385117374,
+          "fpsPercent": -35.02363557511793,
+          "stabilityPercent": null
+        },
+        "stress": "high",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 521.1999999284744,
+        "seed": 1313822273,
+        "spriteCount": 360,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      },
+      {
+        "mode": "optimized",
+        "frame": {
+          "count": 3,
+          "mean": 72.93333335717519,
+          "median": 73.80000007152557,
+          "p95": 74.89999997615814,
+          "min": 70.10000002384186,
+          "max": 74.89999997615814,
+          "fps": 13.71115173226372,
+          "currentFps": 13.550135488222477,
+          "low1Fps": 13.351134850711826,
+          "drops": 3,
+          "stabilityCv": 2.815148724960473
+        },
+        "cpu": {
+          "count": 4,
+          "mean": 2.350000023841858,
+          "median": 2.350000023841858,
+          "p95": 2.700000047683716,
+          "min": 2,
+          "max": 2.700000047683716,
+          "fps": 425.53191057639515
+        },
+        "drawImageCalls": 366,
+        "readbackPixels": 0,
+        "outputPixels": 2592000,
+        "theoreticalReduction": 0,
+        "improvement": {
+          "cpuPercent": 97.0271979462524,
+          "frameTimePercent": 51.763668429778896,
+          "fpsPercent": 107.3126142572073,
+          "stabilityPercent": null
+        },
+        "stress": "high",
+        "trial": 1,
+        "warmup": 0.05,
+        "seconds": 0.25,
+        "elapsedMs": 291.90000009536743,
+        "seed": 1313822273,
+        "spriteCount": 360,
+        "logical": [
+          450,
+          640
+        ],
+        "physical": [
+          1350,
+          1920
+        ]
+      }
+    ]
+  }
+}

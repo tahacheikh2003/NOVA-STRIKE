@@ -1,8 +1,15 @@
 # NOVA STRIKE — permanent project context
 
+## Final rendering/navigation release (2026-12-25)
+
+Current release: [RELEASE_VALIDATION.md](docs/RELEASE_VALIDATION.md), [benchmark data](docs/release/benchmark-results.json) and [DEMO_GUIDE.md](DEMO_GUIDE.md). Navigation is now a DOM main menu with five named laboratories, dedicated performance benchmark and nine-step guide. Original gameplay/assets/HD configuration remain unchanged. Optimized full-quality background composite reuse is the default, with Original baseline selectable; foveation has bounded passes and a selectable preserved reference compositor. All nine background frames and 12 hard/smooth mode cases matched exactly. The complete 48-run measured matrix and actual GameScene profile show lower average CPU time and FPS gains, with relative stability regressions explicitly documented. GPU execution/utilization remains unmeasured. Prior audit notes below are historical stages; use the release report for current code-change and validation scope.
+
+
+Final local validation: 2026-12-25. See [FINAL_VALIDATION_REPORT.md](docs/FINAL_VALIDATION_REPORT.md) for current test evidence and limitations; [DEMO_GUIDE.md](DEMO_GUIDE.md) is the maintained evaluator walkthrough. This preparation changes documentation/tests only; all production source and 39 assets remain byte-identical to the audited baseline. Local branch main, baseline commit 0c3b3d8. Enlarge & Play is present and browser-tested. Developers in submission documentation: Taha al Cheikh; Mostafa Esber. Supervisor/provenance gaps are explicitly recorded. No remote Git operation or commit was performed.
+
 2026-12-21 UI addition: each foveation comparison card has **Enlarge & play**. It shows one live, aspect-preserving HD preview, focuses keyboard controls, resumes a frozen source, and targets 60 Hz preview updates while rendering only that selected preview. Actual cadence depends on measured processing cost. **Show original / Show processed** switches views without changing gameplay. **Back to lab / Esc** restores the dashboard, scroll position and prior preview rate. **Normal game / L** closes the enlarged experiment and returns to the existing normal game; if entered through the menu's controlled demo, it starts normal GameScene. No gameplay, asset or renderer files are changed by this addition.
 
-Updated: 2026-12-21. This file describes the repository inspected for this update, not an earlier workspace copy.
+Updated: 2026-12-25. Runtime implementation notes below originate from 2026-12-21; final validation and documentation are linked above. This file describes the inspected local repository, not an earlier workspace copy.
 
 ## University context and history
 

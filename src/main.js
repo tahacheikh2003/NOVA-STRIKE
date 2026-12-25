@@ -1,3 +1,6 @@
+import { Navigation } from './navigation/menu-navigation.js';
+import { RenderBenchmark } from './performance/render-benchmark.js';
+import { RenderPaths } from './rendering/render-paths.js';
 import Phaser from './lib/phaser.js';
 import { installHdRendering } from './rendering/hd-rendering.js';
 import { installAdvancedLab } from './multimedia/experiment-manager.js';
@@ -35,4 +38,8 @@ game.scene.add('GameScene', GameScene);
 game.scene.add('MenuScene', MenuScene);
 game.scene.start('BootScene');
 
+game.renderPaths = new RenderPaths(game);
 installAdvancedLab(game);
+game.performanceBenchmark = new RenderBenchmark(game);
+game.navigation = new Navigation(game);
+const navigationStyle=document.createElement('link');navigationStyle.rel='stylesheet';navigationStyle.href=new URL('./navigation/navigation.css',import.meta.url).href;document.head.append(navigationStyle);

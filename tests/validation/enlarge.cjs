@@ -1,0 +1,64 @@
+const {chromium}=require('./runtime.cjs');
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const root=path.resolve(__dirname,'../..');
+(async()=>{
+ const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:1000}});page.setDefaultTimeout(60000);const errors=[],checks=[];
+const openLab = async () => { if (await page.locator('#nova-menu:not([hidden])').count()) { if (!(await page.locator('[data-nav="lab-foveation"]').count())) { await page.locator('[data-nav="home"]').first().click(); await page.locator('[data-nav="labs"]').click(); } await page.locator('[data-nav="lab-foveation"]').click(); } else await page.locator('#advanced-lab-launch').click(); };
+  page.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e.stack)});
+  await page.route('**/*',async r=>{const u=new URL(r.request().url()).pathname,f=path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f))return r.fulfill({status:404,body:''});let body=fs.readFileSync(f);if(u==='/src/main.js')body=body.toString()+'\nwindow.g=game;';return r.fulfill({body,contentType:({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.gif':'image/gif','.wav':'audio/wav'})[path.extname(f)]||'application/octet-stream'});});
+  const pass=t=>{checks.push(t);console.log('PASS',t)};
+  await page.goto('http://enlarge.test');await page.waitForFunction(()=>window.g?.scene.isActive('MenuScene'));
+  await page.evaluate(()=>g.scene.keys.MenuScene.scene.start('GameScene'));
+  await page.waitForFunction(()=>g.scene.keys.GameScene?.children.list.some(o=>o.constructor.name==='Player'&&o.active));
+  await page.evaluate(()=>{window.savedPlayer=g.scene.keys.GameScene.children.list.find(o=>o.constructor.name==='Player');g.scene.keys.GameScene.physics.world.colliders.getActive().forEach(c=>c.active=false);});
+  await page.keyboard.press('l');await page.waitForFunction(()=>g.advancedLab.state?.scene==='GameScene');
+  const small=(await page.locator('[data-output="radial"]').boundingBox()).height;
+  await page.locator('[data-enlarge="radial"]').click();await page.waitForFunction(()=>g.advancedLab.ui.expandedGeometry==='radial');
+  const large=await page.locator('[data-output="radial"]').boundingBox();assert(large.height>small*1.3,JSON.stringify({small,large}));
+  assert(large.y+large.height<=1000 && large.y>=0,JSON.stringify(large));
+  assert.equal(await page.locator('[data-output="uniform"]').isVisible(),false);
+  assert(await page.locator('[data-output="radial"]').evaluate(c=>document.activeElement===c));
+  assert.equal(await page.evaluate(()=>g.advancedLab.previewHz),60);
+  assert.deepEqual(await page.evaluate(()=>[g.canvas.width,g.canvas.height,g.scale.width,g.scale.height]),[1350,1920,450,640]);
+  await page.evaluate(()=>{window.renderedModes=[];const lab=g.advancedLab,render=lab.renderer.render;lab.renderer.render=function(...args){renderedModes.push(args[2].geometry);return render.apply(this,args);};});
+  const before=await page.evaluate(()=>[savedPlayer.x,savedPlayer.y]);
+  await page.keyboard.down('ArrowLeft');await page.keyboard.down('ArrowUp');await page.keyboard.down('Space');await page.waitForTimeout(850);
+  await page.keyboard.up('ArrowLeft');await page.keyboard.up('ArrowUp');await page.keyboard.up('Space');
+  const after=await page.evaluate(()=>({x:savedPlayer.x,y:savedPlayer.y,bullets:savedPlayer.weaponGameObjectGroup.countActive(true),modes:[...new Set(renderedModes)]}));
+  assert(after.x<before[0]&&after.y<before[1]&&after.bullets>0,JSON.stringify({before,after}));assert.deepEqual(after.modes,['radial']);
+  await page.screenshot({path:path.join(__dirname,'../../docs/screenshots/enlarged-play-preview.png')});
+  pass('Enlarged live canvas, keyboard focus, diagonal movement and Space shooting; only selected preview rendered; native HD/world sizes unchanged');
+  await page.locator('[data-action="toggle-play-uniform"]').click();await page.waitForFunction(()=>g.advancedLab.ui.expandedGeometry==='uniform');
+  assert(await page.locator('[data-output="uniform"]').isVisible());
+  await page.locator('[data-action="toggle-play-uniform"]').click();await page.waitForFunction(()=>g.advancedLab.ui.expandedGeometry==='radial');
+  await page.keyboard.press('Escape');await page.waitForFunction(()=>!g.advancedLab.ui.expandedGeometry);
+  assert.equal(await page.evaluate(()=>g.advancedLab.previewHz),10);
+  pass('Original/processed switch stays in the same game; Escape restores dashboard and prior preview rate');
+  for(const mode of ['uniform','radial','vertical','player-vertical','directional','gameplay-aware']){
+   await page.locator('[data-setting="geometry"]').selectOption(mode);await page.locator(`[data-enlarge="${mode}"]`).click();
+   assert.equal(await page.evaluate(()=>g.advancedLab.ui.expandedGeometry),mode);
+   await page.locator('[data-action="back-lab"]').click();
+  }
+  pass('All six preview geometries support enlarge/back navigation');
+  await page.locator('[data-setting="geometry"]').selectOption('radial');await page.locator('[data-setting="tracking"]').selectOption('mouse');
+  await page.locator('[data-enlarge="radial"]').click();
+  const box=await page.locator('[data-output="radial"]').evaluate(c=>{const r=c.getBoundingClientRect(),s=Math.min(c.clientWidth/c.width,c.clientHeight/c.height),w=c.width*s,h=c.height*s;return {x:r.left+c.clientLeft+(c.clientWidth-w)/2,y:r.top+c.clientTop+(c.clientHeight-h)/2,w,h};});
+  await page.mouse.move(box.x+box.w*.8,box.y+box.h*.2);await page.waitForFunction(()=>Math.abs(g.advancedLab.focus.x-.8)<.02&&Math.abs(g.advancedLab.focus.y-.2)<.02);
+  await page.setViewportSize({width:1024,height:768});await page.waitForTimeout(150);
+  assert.deepEqual(await page.evaluate(()=>[g.canvas.width,g.canvas.height]),[1350,1920]);
+  await page.locator('[data-action="normal-game"]').click();await page.waitForSelector('#advanced-lab',{state:'detached'});
+  assert(await page.evaluate(()=>g.scene.keys.GameScene.children.list.find(o=>o.constructor.name==='Player')===savedPlayer&&g.scene.isActive('GameScene')));
+  pass('Mouse focus and resize preserve aspect mapping; Normal game returns to the same player/game instance');
+  await page.keyboard.press('l');await page.waitForFunction(()=>g.advancedLab.state?.scene==='GameScene');await page.locator('[data-enlarge="radial"]').click();await page.keyboard.press('l');
+  await page.waitForSelector('#advanced-lab',{state:'detached'});assert(await page.evaluate(()=>g.scene.isActive('GameScene')));
+  pass('L returns directly from enlarged view to normal gameplay');
+  await page.reload();await page.waitForFunction(()=>window.g?.scene.isActive('MenuScene'));
+  await openLab();await page.waitForFunction(()=>g.advancedLab.state?.scene==='LabDemoScene');
+  await page.locator('[data-enlarge="radial"]').click();await page.locator('[data-action="normal-game"]').click();
+  await page.waitForFunction(()=>g.scene.isActive('GameScene')&&!g.scene.isActive('LabDemoScene')&&!g.scene.isActive('MenuScene'));
+  pass('Normal game also launches regular gameplay when enlarged view was entered from the menu-controlled demo');
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(__dirname,'../../docs/validation/enlarged-play-tests.json'),JSON.stringify({checks,errors},null,2));
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1)});

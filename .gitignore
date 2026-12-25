@@ -1,2 +1,12 @@
 .DS_Store
 project-task-live.todo
+
+# Optional developer tools and local validation cache
+node_modules/
+.validation-work/
+test-results/
+playwright-report/
+*.log
+.env
+.env.local
+Thumbs.db

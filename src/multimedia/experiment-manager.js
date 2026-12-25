@@ -33,7 +33,7 @@ export class ExperimentManager {
         else this.isOpen ? this.close() : this.open();
       }
     };
-    this.launch = document.createElement('button'); this.launch.id = 'advanced-lab-launch'; this.launch.textContent = 'ADVANCED LAB · L';
+    this.launch = document.createElement('button'); this.launch.id = 'advanced-lab-launch'; this.launch.textContent = 'Foveation & ROI Labs';
     this.launch.addEventListener('click', () => this.open()); document.body.append(this.launch);
     document.addEventListener('keydown', this.key);
     const attach = () => {
@@ -53,6 +53,7 @@ export class ExperimentManager {
   }
   open() {
     if (this.isOpen) return;
+    this.game.performanceBenchmark?.close();
     this.isOpen = true; this.frozen = false; this.dirty = true; this.monitor.reset(); this.temporal.reset(); this.adaptive.reset();
     this.renderer = new FoveatedRenderer(); this.ui = new AdvancedLab(this); this.launch.hidden = true;
     if (!this.currentScene()) this.startDemo();
@@ -79,7 +80,7 @@ export class ExperimentManager {
     if (previous) { previous.input.keyboard?.resetKeys(); if (previous.sys.isActive()) previous.scene.pause(); previous.scene.setVisible(false); }
     this.game.scene.start('LabDemoScene'); this.demoActive = true; this.demoStep = 0;
     this.frozen = false; this.temporal.reset(); this.ui?.status('Controlled deterministic scenario. Arrow keys and Space remain playable; no collisions or game-over interruption in this isolated demo. Normal game difficulty is unchanged.');
-    this.ui?.$('[data-demo-step]').replaceChildren(document.createTextNode('Demo 1/4 · Original method'));
+    this.ui?.$('[data-demo-step]').replaceChildren(document.createTextNode('Lab walkthrough 1/4 · Original method'));
   }
   exitDemo() {
     if (!this.demoActive) return;
@@ -127,7 +128,7 @@ export class ExperimentManager {
     }
     this.history.radius.push(this.settings.inner); this.history.samples.push(this.lastEstimate?.samples || this.source.width * this.source.height);
     for (const list of Object.values(this.history)) if (list.length > 120) list.shift();
-    this.ui.liveMetrics(this.monitor.snapshot(), this.settings, this.adaptive, this.frameId, this.state);
+    if (!this.lastMetricsUi || now - this.lastMetricsUi >= 250) { this.lastMetricsUi = now; this.ui.liveMetrics(this.monitor.snapshot(), this.settings, this.adaptive, this.frameId, this.state); }
     if (this.ui.tab === 'benchmark') {
       this.ui.chart('interval', this.monitor.intervals.slice(-120)); this.ui.chart('fps', this.monitor.intervals.slice(-120).map(v => 1000 / v));
       this.ui.chart('radius', this.history.radius); this.ui.chart('samples', this.history.samples);
@@ -173,6 +174,7 @@ export class ExperimentManager {
     if (!this.state) throw new Error('Wait for a clean frame');
     this.cancel(); const job = this.job, task = new AbortController(); this.task = task;
     const source = copyFrame(this.source), state = structuredClone(this.state), settings = { ...this.settings }, focus = { ...this.focus };
+    const benchRenderer = new FoveatedRenderer(); benchRenderer.optimized = this.renderer.optimized;
     const scene = this.currentScene(), active = scene?.sys.isActive(), visible = scene?.sys.settings.visible;
     let restored = false; this.benchmarking = true;
     const restore = () => {
@@ -184,13 +186,13 @@ export class ExperimentManager {
     const bounded = (selector, lo, hi) => Math.max(lo, Math.min(hi, Number(this.ui.$(selector).value) || lo));
     const options = quick ? { warmup: .15, seconds: .5, trials: 1 } : { warmup: bounded('#bench-warmup',0,30), seconds: bounded('#bench-seconds',.1,120), trials: Math.round(bounded('#bench-trials',1,10)) };
     try {
-      const rows = await benchmark(this.renderer, source, state, settings, focus, { ...options, signal: task.signal, stress: this.ui.$('#bench-stress').checked,
+      const rows = await benchmark(benchRenderer, source, state, settings, focus, { ...options, signal: task.signal, stress: this.ui.$('#bench-stress').checked,
         progress: text => { if (this.isOpen && this.job === job) this.ui.status(text); } });
       if (this.isOpen && this.job === job) {
-        this.benchResults = rows; this.benchState = { frameId: this.frameId, state, focus, settings, options };
+        this.benchResults = rows; this.benchState = { frameId: this.frameId, state, focus, settings, options, processingPath: benchRenderer.optimized ? 'optimized' : 'baseline' };
         this.ui.showBenchmark(rows); this.ui.status('Measured benchmark complete. CPU compositing cost and theoretical sample reduction are reported separately.');
       }
-    } finally { restore(); if (this.restoreBenchmark === restore) this.restoreBenchmark = null; source.width = source.height = 1; }
+    } finally { benchRenderer.destroy(); restore(); if (this.restoreBenchmark === restore) this.restoreBenchmark = null; source.width = source.height = 1; }
   }
   inventory() {
     return this.game.textures.getTextureKeys().filter(key => !key.startsWith('__') && this.game.textures.get(key).source.some(s => s.image?.currentSrc || s.image?.src)).map(key => {
@@ -203,7 +205,7 @@ export class ExperimentManager {
       encodeMs: r.encodeMs, decodeMs: r.decodeMs, metrics: r.metrics, quality: r.kind === 'tiled' ? r.uniform : r.quality ?? null, qualities: r.kind === 'roi' ? r.qualities : null,
       matched: r.matched ?? null, deviation: r.deviation ?? null, psnrDeviation: r.psnrDeviation ?? null, pngRatio: r.pngRatio, rawRgbRatio: r.rawRgbRatio })) || [];
     return { version: 1, timestamp: new Date().toISOString(), browser: navigator.userAgent, renderer: 'Phaser.CANVAS', pipeline: 'Full-HD source + post-processing visual simulation; CPU wall time, no GPU measurements',
-      settings: this.settings, sourceFrameId: this.frameId, logical: this.state ? [this.state.logicalWidth, this.state.logicalHeight] : null,
+      processingPath: this.renderer?.optimized === false ? 'Original reference passes' : 'Optimized bounded Canvas passes', settings: this.settings, sourceFrameId: this.frameId, logical: this.state ? [this.state.logicalWidth, this.state.logicalHeight] : null,
       physical: [this.source.width, this.source.height], assets: this.inventory(), performance: this.monitor.snapshot(),
       theoretical: this.lastEstimate ? { samples: this.lastEstimate.samples, reduction: this.lastEstimate.reduction, fractions: this.lastEstimate.fractions, method: this.lastEstimate.method } : null,
       roi: this.compression ? { frameId: this.roiFrameId, width: this.compression.width, height: this.compression.height, mode: this.compression.mode,
@@ -227,6 +229,7 @@ export class ExperimentManager {
   async action(action) {
     try {
       if (action === 'close') return this.close();
+      if (action === 'home') { this.close(); return this.game.navigation.home(); }
       if (action === 'normal-game') return this.returnToNormalGame();
       if (action === 'reset') { this.settings = { ...DEFAULTS }; this.adaptive.reset(); this.temporal.reset(); this.ui.sync(this.settings); this.ui.buildComparisons(); this.dirty = true; }
       else if (action === 'freeze') { this.frozen = !this.frozen; this.ui.$('[data-action="freeze"]').textContent = this.frozen ? 'Resume live source' : 'Freeze experiment source'; this.ui.status(this.frozen ? `Source #${this.frameId} frozen. Normal gameplay continues behind this experiment.` : 'Live clean-frame capture resumed.'); }
@@ -258,7 +261,7 @@ export class ExperimentManager {
   async guide(direction) {
     if (!this.demoActive) this.startDemo(); this.demoStep = Math.max(0, Math.min(3, this.demoStep + direction));
     const labels=['Original method','Foveation · move player / pointer','ROI coding · frozen frame','Measured comparison & methodology'];
-    this.ui.$('[data-demo-step]').textContent=`Demo ${this.demoStep+1}/4 · ${labels[this.demoStep]}`;
+    this.ui.$('[data-demo-step]').textContent=`Lab walkthrough ${this.demoStep+1}/4 · ${labels[this.demoStep]}`;
     if(this.demoStep===0){this.setSettings({geometry:'uniform'});this.ui.showTab('foveation');}
     if(this.demoStep===1){this.setSettings({geometry:'radial',tracking:'player',heatmap:true,boundaries:true});this.ui.showTab('foveation');}
     if(this.demoStep===2){this.ui.showTab('roi');this.captureROI();await this.compress();}

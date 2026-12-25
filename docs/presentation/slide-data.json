@@ -1,0 +1,63 @@
+{
+  "source": "2026-12-25T00:24:04.887Z",
+  "stress": "high",
+  "aggregation": "arithmetic mean of per-trial means, 2 trials",
+  "summary": [
+    {
+      "mode": "baseline",
+      "cpu": 106.54250000764927,
+      "fps": 5.0046276400667224,
+      "model": 0
+    },
+    {
+      "mode": "uniform",
+      "cpu": 190.8767857131149,
+      "fps": 4.94304305213892,
+      "model": 0
+    },
+    {
+      "mode": "radial",
+      "cpu": 259.94469696238184,
+      "fps": 3.5525173583048573,
+      "model": 82.83898295990095
+    },
+    {
+      "mode": "vertical",
+      "cpu": 279.19000002145765,
+      "fps": 3.3587784963064937,
+      "model": 51.86422341075452
+    },
+    {
+      "mode": "player-vertical",
+      "cpu": 286.4327272881161,
+      "fps": 3.2520167639490003,
+      "model": 62.76335678208089
+    },
+    {
+      "mode": "directional",
+      "cpu": 250.47159090593004,
+      "fps": 3.692128740210479,
+      "model": 73.63747711929408
+    },
+    {
+      "mode": "gameplay-aware",
+      "cpu": 366.7430555406544,
+      "fps": 2.586723739910431,
+      "model": 11.984992826332801
+    },
+    {
+      "mode": "optimized",
+      "cpu": 15.438817670202663,
+      "fps": 8.60229090079619,
+      "model": 0
+    }
+  ],
+  "cpuReduction": 85.5092402852437,
+  "fpsImprovement": 71.88673203030751,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "reference": "reference-style.svg",
+  "title": "Final Validation & Performance Benchmark"
+}

@@ -14,14 +14,14 @@ export class AdvancedLab {
     this.root = document.createElement('section'); this.root.id = 'advanced-lab'; this.root.setAttribute('aria-label', 'Advanced Multimedia Lab');
     this.root.innerHTML = `
       <header><div><small>NOVA STRIKE · MULTIMEDIA ENGINEERING</small><h1>Advanced Multimedia Lab</h1></div>
-      <div class="header-actions"><button data-action="demo">Controlled demo</button><button data-action="reset-demo">Reset scenario</button><button data-action="fullscreen">Fullscreen</button><button data-action="close">Close lab · L</button></div></header>
-      <div class="play-toolbar" hidden><div><b data-play-title></b><small>Live Canvas visual simulation · arrows move · Space shoots · P pauses normal gameplay</small></div><button data-action="toggle-play-uniform">Show original</button><button data-action="fullscreen">Fullscreen</button><button data-action="back-lab">Back to lab · Esc</button><button data-action="normal-game">Normal game · L</button></div>
+      <div class="header-actions"><button data-action="demo">Controlled demo</button><button data-action="reset-demo">Reset scenario</button><button data-action="fullscreen">Fullscreen</button><button data-action="close">Back</button><button data-action="home">Home</button></div></header>
+      <div class="play-toolbar" hidden><div><b data-play-title></b><small>Live Canvas visual simulation · arrows move · Space shoots · P pauses normal gameplay</small></div><button data-action="toggle-play-uniform">Show original</button><button data-action="fullscreen">Fullscreen</button><button data-action="back-lab">Back to lab</button><button data-action="normal-game">Normal game</button></div>
       <div class="method-label">Foveated Rendering — Visual Simulation <span>Canvas post-processing · full-HD scene rendered first · no GPU savings claimed</span></div>
-      <nav>${[['foveation','Foveated Rendering'],['roi','ROI Coding'],['benchmark','Benchmark & Analysis'],['theory','Theory & Methodology']].map(([key,label])=>`<button data-tab="${key}">${label}</button>`).join('')}</nav>
-      <div class="demo-guide"><b data-demo-step>Live experiment</b><span>Arrow keys move · Space shoots · P pauses normal gameplay. Mouse focus is a gaze simulation, not eye tracking.</span><button data-action="previous">Previous</button><button data-action="next">Next demo step</button><button data-action="restart-demo">Restart demo</button></div>
+      <nav>${[['foveation','04 Foveated Rendering'],['roi','05 ROI Encoding'],['benchmark','Processing Analysis'],['theory','Theory & Methodology']].map(([key,label])=>`<button data-tab="${key}">${label}</button>`).join('')}</nav>
+      <div class="demo-guide"><b data-demo-step>Live experiment</b><span>Arrow keys move · Space shoots · P pauses normal gameplay. Mouse focus is a gaze simulation, not eye tracking.</span><button data-action="previous">Previous</button><button data-action="next">Next lab step</button><button data-action="restart-demo">Restart lab walkthrough</button></div>
       <p class="status" role="status" aria-live="polite">Waiting for a clean frame…</p>
       <section data-panel="foveation" class="workspace">
-        <aside><h2>Spatial distribution</h2>
+        <aside><h2>Spatial distribution</h2><label>Canvas processing path<select id="lab-processing"><option value="optimized">Optimized bounded passes</option><option value="baseline">Original reference passes</option></select></label>
           <label>Geometry<select data-setting="geometry">${GEOMETRIES.map(v=>`<option value="${v}">${LABELS[v]}</option>`).join('')}</select></label>
           <label>Focus tracking<select data-setting="tracking">${TRACKING.map(v=>`<option value="${v}">${v === 'mouse' ? 'Mouse (simulated gaze)' : v === 'adaptive' ? 'Adaptive · player focus' : v}</option>`).join('')}</select></label>
           <p class="hint">Tracking and geometry are independent. Static vertical zones ignore focus; player-relative vertical uses the selected focus position. Corridors point upward, along shooting direction.</p>
@@ -93,6 +93,7 @@ export class AdvancedLab {
       }
       if (event.target.id === 'roi-zoom') this.all('[data-roi-canvas]').forEach(c => { c.style.width = `${Number(event.target.value) * 100}%`; });
     }, { signal });
+    this.$('#lab-processing').addEventListener('change', event => { this.manager.renderer.optimized = event.target.value === 'optimized'; this.manager.dirty = true; }, { signal });
     this.$('#lab-all').addEventListener('change', () => this.buildComparisons(), { signal });
     this.$('#lab-rate').addEventListener('change', event => { this.manager.previewHz = Number(event.target.value); }, { signal });
     this.root.addEventListener('keydown', event => {
@@ -164,7 +165,7 @@ export class AdvancedLab {
   }
   status(text) { this.$('.status').textContent = text; }
   liveMetrics(data, settings, adaptive, frameId, state) {
-    const entries = [['Game FPS', fmt(data.frame.fps,1)], ['Frame mean / p95', `${fmt(data.frame.mean)} / ${fmt(data.frame.p95)} ms`], ['Frame median / min / max', `${fmt(data.frame.median)} / ${fmt(data.frame.min)} / ${fmt(data.frame.max)} ms`], ['Full-scene render CPU', `${fmt(data.sceneCpu.mean)} ms`], ['Preview processing CPU', `${fmt(data.processingCpu.mean)} ms`], ['Physical / logical', `${state.width}×${state.height} / ${state.logicalWidth}×${state.logicalHeight}`]];
+    const entries = [['Current / average FPS', fmt(data.frame.currentFps,1)+' / '+fmt(data.frame.fps,1)], ['1% low FPS',fmt(data.frame.low1Fps,1)], ['Frame drops / stability CV',data.frame.drops+' / '+fmt(data.frame.stabilityCv)+'%'], ['Frame mean / p95', `${fmt(data.frame.mean)} / ${fmt(data.frame.p95)} ms`], ['Frame median / min / max', `${fmt(data.frame.median)} / ${fmt(data.frame.min)} / ${fmt(data.frame.max)} ms`], ['Full-scene render CPU', `${fmt(data.sceneCpu.mean)} ms`], ['Preview processing CPU', `${fmt(data.processingCpu.mean)} ms`], ['Physical / logical', `${state.width}×${state.height} / ${state.logicalWidth}×${state.logicalHeight}`], ['Output pixels / GPU timer', `${(state.width*state.height).toLocaleString()} / unavailable`]];
     this.$('[data-live-metrics]').innerHTML = entries.map(([name,value])=>`<div><small>${name}</small><b>${value}</b></div>`).join('');
     this.$('[data-frame-label]').textContent = `Source frame #${frameId} · ${state.scene} · ${state.objects.length} visible semantic objects · ${settings.tracking === 'adaptive' ? adaptive.action : 'No adaptive changes'} · gameplay attention is not eye tracking.`;
   }

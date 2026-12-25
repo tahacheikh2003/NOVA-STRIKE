@@ -1,0 +1,61 @@
+{
+  "fixture": "225x320 downsample of the current captured HD asset frame; functional tests, not performance benchmark",
+  "target": 3822,
+  "budget": [
+    {
+      "kind": "uniform",
+      "bytes": 3845,
+      "matched": true,
+      "deviation": 0.006017791732077446
+    },
+    {
+      "kind": "tiled",
+      "bytes": 17182,
+      "matched": false,
+      "deviation": 3.4955520669806384
+    },
+    {
+      "kind": "roi",
+      "bytes": 33451,
+      "matched": false,
+      "deviation": 7.752223966509681
+    }
+  ],
+  "quality": [
+    {
+      "kind": "uniform",
+      "matched": true,
+      "psnr": 33.289265741326716,
+      "deviation": -0.21351499776410066
+    },
+    {
+      "kind": "tiled",
+      "matched": true,
+      "psnr": 33.287277870809035,
+      "deviation": -0.21550286828178145
+    },
+    {
+      "kind": "roi",
+      "matched": true,
+      "psnr": 33.50278073909082,
+      "deviation": 0
+    }
+  ],
+  "impossible": [
+    {
+      "kind": "uniform",
+      "bytes": 1280,
+      "matched": false
+    },
+    {
+      "kind": "tiled",
+      "bytes": 17182,
+      "matched": false
+    },
+    {
+      "kind": "roi",
+      "bytes": 33451,
+      "matched": false
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+[
+  {
+    "geometry": "uniform",
+    "trial": 1,
+    "cpu": {
+      "count": 16,
+      "mean": 0.08125001192092896,
+      "median": 0.10000002384185791,
+      "p95": 0.20000004768371582,
+      "min": 0,
+      "max": 0.20000004768371582,
+      "fps": 12307.69050191872
+    },
+    "interval": {
+      "count": 16,
+      "mean": 16.668750002980232,
+      "median": 16.75,
+      "p95": 18.199999928474426,
+      "min": 15.5,
+      "max": 18.199999928474426,
+      "fps": 59.992500926656675
+    },
+    "theoretical": {
+      "samples": 2592000,
+      "reduction": 0
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "uniform",
+    "trial": 2,
+    "cpu": {
+      "count": 17,
+      "mean": 0.08823528009302475,
+      "median": 0.10000002384185791,
+      "p95": 0.20000004768371582,
+      "min": 0,
+      "max": 0.20000004768371582,
+      "fps": 11333.33513471844
+    },
+    "interval": {
+      "count": 17,
+      "mean": 16.647058823529413,
+      "median": 16.700000047683716,
+      "p95": 18.100000023841858,
+      "min": 15,
+      "max": 18.100000023841858,
+      "fps": 60.070671378091866
+    },
+    "theoretical": {
+      "samples": 2592000,
+      "reduction": 0
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "radial",
+    "trial": 1,
+    "cpu": {
+      "count": 3,
+      "mean": 59.50000003973643,
+      "median": 59.90000009536743,
+      "p95": 60,
+      "min": 58.60000002384186,
+      "max": 60,
+      "fps": 16.806722677851443
+    },
+    "interval": {
+      "count": 3,
+      "mean": 79.53333334128062,
+      "median": 77.39999997615814,
+      "p95": 86.39999997615814,
+      "min": 74.80000007152557,
+      "max": 86.39999997615814,
+      "fps": 12.573344508383185
+    },
+    "theoretical": {
+      "samples": 516946.5747235963,
+      "reduction": 80.0560735060341
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "radial",
+    "trial": 2,
+    "cpu": {
+      "count": 3,
+      "mean": 58.96666669845581,
+      "median": 56.60000002384186,
+      "p95": 64.20000004768372,
+      "min": 56.10000002384186,
+      "max": 64.20000004768372,
+      "fps": 16.958733738737642
+    },
+    "interval": {
+      "count": 3,
+      "mean": 78.73333330949147,
+      "median": 79.60000002384186,
+      "p95": 82.79999995231628,
+      "min": 73.79999995231628,
+      "max": 82.79999995231628,
+      "fps": 12.701100765912166
+    },
+    "theoretical": {
+      "samples": 516946.5747235963,
+      "reduction": 80.0560735060341
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "vertical",
+    "trial": 1,
+    "cpu": {
+      "count": 4,
+      "mean": 58.07499998807907,
+      "median": 58.15000003576279,
+      "p95": 58.89999997615814,
+      "min": 57.09999990463257,
+      "max": 58.89999997615814,
+      "fps": 17.219113219203923
+    },
+    "interval": {
+      "count": 4,
+      "mean": 72.75,
+      "median": 73.35000002384186,
+      "p95": 74.5,
+      "min": 69.79999995231628,
+      "max": 74.5,
+      "fps": 13.745704467353951
+    },
+    "theoretical": {
+      "samples": 1247679.329193243,
+      "reduction": 51.86422341075452
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "vertical",
+    "trial": 2,
+    "cpu": {
+      "count": 4,
+      "mean": 55.32500001788139,
+      "median": 55.15000003576279,
+      "p95": 56,
+      "min": 55,
+      "max": 56,
+      "fps": 18.075011291040102
+    },
+    "interval": {
+      "count": 4,
+      "mean": 69.6749999821186,
+      "median": 69.44999998807907,
+      "p95": 71,
+      "min": 68.79999995231628,
+      "max": 71,
+      "fps": 14.352350201028203
+    },
+    "theoretical": {
+      "samples": 1247679.329193243,
+      "reduction": 51.86422341075452
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "player-vertical",
+    "trial": 1,
+    "cpu": {
+      "count": 3,
+      "mean": 64.99999996026357,
+      "median": 68.69999992847443,
+      "p95": 72.39999997615814,
+      "min": 53.89999997615814,
+      "max": 72.39999997615814,
+      "fps": 15.384615394020457
+    },
+    "interval": {
+      "count": 3,
+      "mean": 76,
+      "median": 75.30000007152557,
+      "p95": 86.29999995231628,
+      "min": 66.39999997615814,
+      "max": 86.29999995231628,
+      "fps": 13.157894736842104
+    },
+    "theoretical": {
+      "samples": 1214339.2741902694,
+      "reduction": 53.150490964881584
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "player-vertical",
+    "trial": 2,
+    "cpu": {
+      "count": 3,
+      "mean": 68.59999998410542,
+      "median": 68.39999997615814,
+      "p95": 76,
+      "min": 61.39999997615814,
+      "max": 76,
+      "fps": 14.5772594785962
+    },
+    "interval": {
+      "count": 3,
+      "mean": 91.43333331743877,
+      "median": 93.79999995231628,
+      "p95": 99.5,
+      "min": 81,
+      "max": 99.5,
+      "fps": 10.936930370111241
+    },
+    "theoretical": {
+      "samples": 1214339.2741902694,
+      "reduction": 53.150490964881584
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "directional",
+    "trial": 1,
+    "cpu": {
+      "count": 4,
+      "mean": 47.94999998807907,
+      "median": 48.09999996423721,
+      "p95": 48.700000047683716,
+      "min": 46.89999997615814,
+      "max": 48.700000047683716,
+      "fps": 20.85505735659253
+    },
+    "interval": {
+      "count": 4,
+      "mean": 62.349999994039536,
+      "median": 62.55000001192093,
+      "p95": 63.299999952316284,
+      "min": 61,
+      "max": 63.299999952316284,
+      "fps": 16.03849238324935
+    },
+    "theoretical": {
+      "samples": 710272.9131787667,
+      "reduction": 72.59749563353523
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "directional",
+    "trial": 2,
+    "cpu": {
+      "count": 4,
+      "mean": 46.825000047683716,
+      "median": 46.65000003576279,
+      "p95": 48.60000002384186,
+      "min": 45.40000009536743,
+      "max": 48.60000002384186,
+      "fps": 21.356113165652133
+    },
+    "interval": {
+      "count": 4,
+      "mean": 60.150000005960464,
+      "median": 60.30000001192093,
+      "p95": 60.59999990463257,
+      "min": 59.40000009536743,
+      "max": 60.59999990463257,
+      "fps": 16.62510390525198
+    },
+    "theoretical": {
+      "samples": 710272.9131787667,
+      "reduction": 72.59749563353523
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "gameplay-aware",
+    "trial": 1,
+    "cpu": {
+      "count": 3,
+      "mean": 64.86666667461395,
+      "median": 63.300000071525574,
+      "p95": 69.89999997615814,
+      "min": 61.39999997615814,
+      "max": 69.89999997615814,
+      "fps": 15.416238435932417
+    },
+    "interval": {
+      "count": 3,
+      "mean": 92.56666668256123,
+      "median": 84,
+      "p95": 112.39999997615814,
+      "min": 81.30000007152557,
+      "max": 112.39999997615814,
+      "fps": 10.803024845102167
+    },
+    "theoretical": {
+      "samples": 1360790.142050102,
+      "reduction": 47.50038032214113
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  },
+  {
+    "geometry": "gameplay-aware",
+    "trial": 2,
+    "cpu": {
+      "count": 3,
+      "mean": 60.20000000794729,
+      "median": 60,
+      "p95": 62.10000002384186,
+      "min": 58.5,
+      "max": 62.10000002384186,
+      "fps": 16.611295678870185
+    },
+    "interval": {
+      "count": 3,
+      "mean": 76.29999999205272,
+      "median": 76.20000004768372,
+      "p95": 77.59999990463257,
+      "min": 75.10000002384186,
+      "max": 77.59999990463257,
+      "fps": 13.106159896515837
+    },
+    "theoretical": {
+      "samples": 1360790.142050102,
+      "reduction": 47.50038032214113
+    },
+    "width": 1350,
+    "height": 1920,
+    "warmup": 0.05,
+    "seconds": 0.25,
+    "stress": false,
+    "pipeline": "Frozen current-asset frame → Canvas post-process → composite. Original scene render excluded; not GPU timing."
+  }
+]
